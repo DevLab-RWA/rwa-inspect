@@ -1,0 +1,367 @@
+{
+  "schema": "rwa-inspect/report/v0",
+  "tool": {
+    "name": "rwa-inspect",
+    "version": "golden"
+  },
+  "subject": {
+    "chainId": 1,
+    "address": "0xCd5fE23C85820F7B72D0926FC9b05b43E359b7ee",
+    "block": 26702095,
+    "blockHash": "0xf5a1fe95a63692d1d7dc3b83216317d39e405e5e25706b78961609abb86d2172",
+    "blockTime": 1798137815,
+    "name": "Wrapped eETH",
+    "symbol": "weETH",
+    "decimals": 18,
+    "totalSupply": "2038236041510510126514498",
+    "paused": false
+  },
+  "standards": [
+    {
+      "id": "erc-20",
+      "status": "confirmed",
+      "evidence": [
+        {
+          "kind": "call",
+          "to": "0xCd5fE23C85820F7B72D0926FC9b05b43E359b7ee",
+          "input": "0x18160ddd",
+          "output": "0x00000000000000000000000000000000000000000001af9cff494c6f68794142",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0xCd5fE23C85820F7B72D0926FC9b05b43E359b7ee",
+          "input": "0x70a082310000000000000000000000005778f85addadfc2c94e314b2ce714468b1592a38",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0xCd5fE23C85820F7B72D0926FC9b05b43E359b7ee",
+          "input": "0xdd62ed3e0000000000000000000000005778f85addadfc2c94e314b2ce714468b1592a38000000000000000000000000bcd60e90976e568d5cb2720d58f5fd46ee49434b",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "block": 26702095
+        }
+      ]
+    },
+    {
+      "id": "erc-7943",
+      "status": "not_found",
+      "evidence": []
+    },
+    {
+      "id": "erc-3643",
+      "status": "not_found",
+      "evidence": []
+    },
+    {
+      "id": "erc-1400",
+      "status": "not_found",
+      "evidence": []
+    },
+    {
+      "id": "ownable",
+      "status": "not_found",
+      "evidence": []
+    },
+    {
+      "id": "ownable-2step",
+      "status": "not_found",
+      "evidence": []
+    },
+    {
+      "id": "access-control",
+      "status": "not_found",
+      "evidence": []
+    },
+    {
+      "id": "access-control-enumerable",
+      "status": "not_found",
+      "evidence": []
+    },
+    {
+      "id": "access-control-default-admin-rules",
+      "status": "not_found",
+      "evidence": []
+    },
+    {
+      "id": "pausable",
+      "status": "confirmed",
+      "evidence": [
+        {
+          "kind": "call",
+          "to": "0xCd5fE23C85820F7B72D0926FC9b05b43E359b7ee",
+          "input": "0x5c975abb",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "block": 26702095
+        }
+      ]
+    },
+    {
+      "id": "fiat-token",
+      "status": "not_found",
+      "evidence": []
+    },
+    {
+      "id": "devlab-rwa-platform",
+      "status": "not_found",
+      "evidence": []
+    }
+  ],
+  "controls": [
+    {
+      "action": "mint",
+      "status": "undetermined",
+      "contract": "0xCd5fE23C85820F7B72D0926FC9b05b43E359b7ee",
+      "holders": [],
+      "delaySeconds": null,
+      "reason": "no known function, but some functions are not recognized",
+      "evidence": [
+        {
+          "kind": "code",
+          "to": "0xA6Ca0607190d03CF16fe6F2865Cf40c3D160ccf3",
+          "input": "0x",
+          "output": "0xd43182be0eba15468f2e3f33cfe55685c9fcdda6c306156c046b6c4b076f52e7",
+          "block": 26702095
+        }
+      ]
+    },
+    {
+      "action": "burn",
+      "status": "undetermined",
+      "contract": "0xCd5fE23C85820F7B72D0926FC9b05b43E359b7ee",
+      "holders": [],
+      "delaySeconds": null,
+      "reason": "no known function, but some functions are not recognized",
+      "evidence": [
+        {
+          "kind": "code",
+          "to": "0xA6Ca0607190d03CF16fe6F2865Cf40c3D160ccf3",
+          "input": "0x",
+          "output": "0xd43182be0eba15468f2e3f33cfe55685c9fcdda6c306156c046b6c4b076f52e7",
+          "block": 26702095
+        }
+      ]
+    },
+    {
+      "action": "pause",
+      "status": "undetermined",
+      "contract": "0xCd5fE23C85820F7B72D0926FC9b05b43E359b7ee",
+      "functions": [
+        "pause()"
+      ],
+      "holders": [],
+      "delaySeconds": null,
+      "reason": "the function exists, but who can call it was not found",
+      "evidence": [
+        {
+          "kind": "call",
+          "from": "0x3fCF427Be85054A386b044DCe35FE40eeaAD2984",
+          "to": "0xCd5fE23C85820F7B72D0926FC9b05b43E359b7ee",
+          "input": "0x8456cb59",
+          "output": "0x204a4197",
+          "reverted": true,
+          "block": 26702095
+        }
+      ]
+    },
+    {
+      "action": "freeze",
+      "status": "undetermined",
+      "contract": "0xCd5fE23C85820F7B72D0926FC9b05b43E359b7ee",
+      "holders": [],
+      "delaySeconds": null,
+      "reason": "no known function, but some functions are not recognized",
+      "evidence": [
+        {
+          "kind": "code",
+          "to": "0xA6Ca0607190d03CF16fe6F2865Cf40c3D160ccf3",
+          "input": "0x",
+          "output": "0xd43182be0eba15468f2e3f33cfe55685c9fcdda6c306156c046b6c4b076f52e7",
+          "block": 26702095
+        }
+      ]
+    },
+    {
+      "action": "forced_transfer",
+      "status": "undetermined",
+      "contract": "0xCd5fE23C85820F7B72D0926FC9b05b43E359b7ee",
+      "holders": [],
+      "delaySeconds": null,
+      "reason": "no known function, but some functions are not recognized",
+      "evidence": [
+        {
+          "kind": "code",
+          "to": "0xA6Ca0607190d03CF16fe6F2865Cf40c3D160ccf3",
+          "input": "0x",
+          "output": "0xd43182be0eba15468f2e3f33cfe55685c9fcdda6c306156c046b6c4b076f52e7",
+          "block": 26702095
+        }
+      ]
+    },
+    {
+      "action": "allowlist",
+      "status": "undetermined",
+      "contract": "0xCd5fE23C85820F7B72D0926FC9b05b43E359b7ee",
+      "holders": [],
+      "delaySeconds": null,
+      "reason": "no known function, but some functions are not recognized",
+      "evidence": [
+        {
+          "kind": "code",
+          "to": "0xA6Ca0607190d03CF16fe6F2865Cf40c3D160ccf3",
+          "input": "0x",
+          "output": "0xd43182be0eba15468f2e3f33cfe55685c9fcdda6c306156c046b6c4b076f52e7",
+          "block": 26702095
+        }
+      ]
+    },
+    {
+      "action": "blocklist",
+      "status": "undetermined",
+      "contract": "0xCd5fE23C85820F7B72D0926FC9b05b43E359b7ee",
+      "holders": [],
+      "delaySeconds": null,
+      "reason": "no known function, but some functions are not recognized",
+      "evidence": [
+        {
+          "kind": "code",
+          "to": "0xA6Ca0607190d03CF16fe6F2865Cf40c3D160ccf3",
+          "input": "0x",
+          "output": "0xd43182be0eba15468f2e3f33cfe55685c9fcdda6c306156c046b6c4b076f52e7",
+          "block": 26702095
+        }
+      ]
+    },
+    {
+      "action": "upgrade",
+      "status": "undetermined",
+      "contract": "0xCd5fE23C85820F7B72D0926FC9b05b43E359b7ee",
+      "functions": [
+        "upgradeToAndCall(address,bytes)",
+        "upgradeTo(address)"
+      ],
+      "holders": [],
+      "delaySeconds": null,
+      "reason": "the function exists, but who can call it was not found",
+      "evidence": [
+        {
+          "kind": "call",
+          "from": "0x3fCF427Be85054A386b044DCe35FE40eeaAD2984",
+          "to": "0xCd5fE23C85820F7B72D0926FC9b05b43E359b7ee",
+          "input": "0x4f1ef286000000000000000000000000a6ca0607190d03cf16fe6f2865cf40c3d160ccf300000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000000",
+          "output": "0x2603b7da",
+          "reverted": true,
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "from": "0x3fCF427Be85054A386b044DCe35FE40eeaAD2984",
+          "to": "0xCd5fE23C85820F7B72D0926FC9b05b43E359b7ee",
+          "input": "0x3659cfe6000000000000000000000000a6ca0607190d03cf16fe6f2865cf40c3d160ccf3",
+          "output": "0x2603b7da",
+          "reverted": true,
+          "block": 26702095
+        }
+      ]
+    },
+    {
+      "action": "role_admin",
+      "status": "undetermined",
+      "contract": "0xCd5fE23C85820F7B72D0926FC9b05b43E359b7ee",
+      "holders": [],
+      "delaySeconds": null,
+      "reason": "no known function, but some functions are not recognized",
+      "evidence": [
+        {
+          "kind": "code",
+          "to": "0xA6Ca0607190d03CF16fe6F2865Cf40c3D160ccf3",
+          "input": "0x",
+          "output": "0xd43182be0eba15468f2e3f33cfe55685c9fcdda6c306156c046b6c4b076f52e7",
+          "block": 26702095
+        }
+      ]
+    },
+    {
+      "action": "auditor_change",
+      "status": "not_found",
+      "contract": "0xCd5fE23C85820F7B72D0926FC9b05b43E359b7ee",
+      "holders": [],
+      "delaySeconds": null,
+      "reason": "applies only to DevLab platform tokens",
+      "evidence": [
+        {
+          "kind": "code",
+          "to": "0xA6Ca0607190d03CF16fe6F2865Cf40c3D160ccf3",
+          "input": "0x",
+          "output": "0xd43182be0eba15468f2e3f33cfe55685c9fcdda6c306156c046b6c4b076f52e7",
+          "block": 26702095
+        }
+      ]
+    }
+  ],
+  "roles": [],
+  "upgradeability": {
+    "status": "confirmed",
+    "pattern": "eip1967-uups",
+    "implementation": "0xA6Ca0607190d03CF16fe6F2865Cf40c3D160ccf3",
+    "evidence": [
+      {
+        "kind": "code",
+        "to": "0xCd5fE23C85820F7B72D0926FC9b05b43E359b7ee",
+        "input": "0x",
+        "output": "0x0b58ec11caee361ca0c1e484c12f6e7177634222186f7639bd9183dfee9d2278",
+        "block": 26702095
+      },
+      {
+        "kind": "storage",
+        "to": "0xCd5fE23C85820F7B72D0926FC9b05b43E359b7ee",
+        "input": "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+        "output": "0x000000000000000000000000a6ca0607190d03cf16fe6f2865cf40c3d160ccf3",
+        "block": 26702095
+      },
+      {
+        "kind": "call",
+        "to": "0xA6Ca0607190d03CF16fe6F2865Cf40c3D160ccf3",
+        "input": "0x52d1902d",
+        "output": "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+        "block": 26702095
+      }
+    ]
+  },
+  "dependencies": [],
+  "disclosure": {
+    "status": "not_found",
+    "evidence": []
+  },
+  "unrecognizedFunctions": [
+    "0x08c73259",
+    "0x0de371e2",
+    "0x1171bda9",
+    "0x197dffe6",
+    "0x25ae2781",
+    "0x2799657d",
+    "0x2c04709e",
+    "0x2cdf2c35",
+    "0x3e0c0629",
+    "0x665a11ca",
+    "0x679aefce",
+    "0x6acf63dd",
+    "0x76c810b5",
+    "0x7adbbbda",
+    "0x7e3db158",
+    "0x94626044",
+    "0x976f0f32",
+    "0xaaf10f42",
+    "0xd044fe9b",
+    "0xda748b10",
+    "0xde0e9a3e",
+    "0xea598cb0"
+  ],
+  "limitations": [
+    "functions of the token the tool does not recognize: 22; they can give other powers",
+    "only addresses the tool found are listed; a contract can have other holders of a right",
+    "rights are confirmed by simulated calls, which a contract can detect and answer differently",
+    "not every dependency on oracles, bridges and other contracts is found"
+  ]
+}

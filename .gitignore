@@ -1,0 +1,8 @@
+/rwa-inspect
+/.deps/
+/dist/
+*.test
+*.out
+/internal/e2e/contracts/out/
+/internal/e2e/contracts/cache/
+/internal/e2e/contracts/broadcast/

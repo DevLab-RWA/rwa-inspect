@@ -1,0 +1,660 @@
+{
+  "schema": "rwa-inspect/report/v0",
+  "tool": {
+    "name": "rwa-inspect",
+    "version": "golden"
+  },
+  "subject": {
+    "chainId": 1,
+    "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+    "block": 26702095,
+    "blockHash": "0xf5a1fe95a63692d1d7dc3b83216317d39e405e5e25706b78961609abb86d2172",
+    "blockTime": 1798137815,
+    "name": "USD Coin",
+    "symbol": "USDC",
+    "decimals": 6,
+    "totalSupply": "46491976203472013",
+    "paused": false
+  },
+  "standards": [
+    {
+      "id": "erc-20",
+      "status": "confirmed",
+      "evidence": [
+        {
+          "kind": "call",
+          "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "input": "0x18160ddd",
+          "output": "0x00000000000000000000000000000000000000000000000000a52c34be838c8d",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "input": "0x70a082310000000000000000000000005778f85addadfc2c94e314b2ce714468b1592a38",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "input": "0xdd62ed3e0000000000000000000000005778f85addadfc2c94e314b2ce714468b1592a38000000000000000000000000bcd60e90976e568d5cb2720d58f5fd46ee49434b",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "block": 26702095
+        }
+      ]
+    },
+    {
+      "id": "erc-7943",
+      "status": "not_found",
+      "evidence": []
+    },
+    {
+      "id": "erc-3643",
+      "status": "not_found",
+      "evidence": []
+    },
+    {
+      "id": "erc-1400",
+      "status": "not_found",
+      "evidence": []
+    },
+    {
+      "id": "ownable",
+      "status": "confirmed",
+      "evidence": [
+        {
+          "kind": "call",
+          "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "input": "0x8da5cb5b",
+          "output": "0x000000000000000000000000fcb19e6a322b27c06842a71e8c725399f049ae3a",
+          "block": 26702095
+        }
+      ]
+    },
+    {
+      "id": "ownable-2step",
+      "status": "not_found",
+      "evidence": []
+    },
+    {
+      "id": "access-control",
+      "status": "not_found",
+      "evidence": []
+    },
+    {
+      "id": "access-control-enumerable",
+      "status": "not_found",
+      "evidence": []
+    },
+    {
+      "id": "access-control-default-admin-rules",
+      "status": "not_found",
+      "evidence": []
+    },
+    {
+      "id": "pausable",
+      "status": "confirmed",
+      "evidence": [
+        {
+          "kind": "call",
+          "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "input": "0x5c975abb",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "block": 26702095
+        }
+      ]
+    },
+    {
+      "id": "fiat-token",
+      "status": "confirmed",
+      "evidence": [
+        {
+          "kind": "call",
+          "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "input": "0x35d99f35",
+          "output": "0x000000000000000000000000e982615d461dd5cd06575bbea87624fda4e3de17",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "input": "0x9fd0506d",
+          "output": "0x0000000000000000000000004914f61d25e5c567143774b76edbf4d5109a8566",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "input": "0xbd102430",
+          "output": "0x0000000000000000000000000a06be16275b95a7d2567fbdae118b36c7da78f9",
+          "block": 26702095
+        }
+      ]
+    },
+    {
+      "id": "devlab-rwa-platform",
+      "status": "not_found",
+      "evidence": []
+    }
+  ],
+  "controls": [
+    {
+      "action": "mint",
+      "status": "undetermined",
+      "contract": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+      "functions": [
+        "mint(address,uint256)"
+      ],
+      "holders": [],
+      "delaySeconds": null,
+      "reason": "the function exists, but who can call it was not found",
+      "evidence": [
+        {
+          "kind": "call",
+          "from": "0x3fCF427Be85054A386b044DCe35FE40eeaAD2984",
+          "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "input": "0x40c10f190000000000000000000000005778f85addadfc2c94e314b2ce714468b1592a380000000000000000000000000000000000000000000000000000000000000001",
+          "output": "0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000002146696174546f6b656e3a2063616c6c6572206973206e6f742061206d696e74657200000000000000000000000000000000000000000000000000000000000000",
+          "reverted": true,
+          "block": 26702095
+        }
+      ]
+    },
+    {
+      "action": "burn",
+      "status": "undetermined",
+      "contract": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+      "functions": [
+        "burn(uint256)"
+      ],
+      "holders": [],
+      "delaySeconds": null,
+      "reason": "the function exists, but who can call it was not found",
+      "evidence": [
+        {
+          "kind": "call",
+          "from": "0x3fCF427Be85054A386b044DCe35FE40eeaAD2984",
+          "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "input": "0x42966c680000000000000000000000000000000000000000000000000000000000000001",
+          "output": "0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000002146696174546f6b656e3a2063616c6c6572206973206e6f742061206d696e74657200000000000000000000000000000000000000000000000000000000000000",
+          "reverted": true,
+          "block": 26702095
+        }
+      ]
+    },
+    {
+      "action": "pause",
+      "status": "confirmed",
+      "contract": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+      "functions": [
+        "pause()"
+      ],
+      "mechanism": "address",
+      "via": "pauser()",
+      "holders": [
+        {
+          "address": "0x4914f61d25e5C567143774B76EdbF4D5109a8566",
+          "kind": "eoa"
+        }
+      ],
+      "delaySeconds": null,
+      "evidence": [
+        {
+          "kind": "call",
+          "from": "0x3fCF427Be85054A386b044DCe35FE40eeaAD2984",
+          "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "input": "0x8456cb59",
+          "output": "0x08c379a0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000225061757361626c653a2063616c6c6572206973206e6f742074686520706175736572000000000000000000000000000000000000000000000000000000000000",
+          "reverted": true,
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "input": "0x9fd0506d",
+          "output": "0x0000000000000000000000004914f61d25e5c567143774b76edbf4d5109a8566",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "from": "0x4914f61d25e5C567143774B76EdbF4D5109a8566",
+          "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "input": "0x8456cb59",
+          "output": "0x",
+          "block": 26702095
+        },
+        {
+          "kind": "code",
+          "to": "0x4914f61d25e5C567143774B76EdbF4D5109a8566",
+          "input": "0x",
+          "output": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470",
+          "block": 26702095
+        }
+      ]
+    },
+    {
+      "action": "freeze",
+      "status": "not_found",
+      "contract": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+      "holders": [],
+      "delaySeconds": null,
+      "reason": "the token has no function known for this action",
+      "evidence": [
+        {
+          "kind": "code",
+          "to": "0x43506849D7C04F9138D1A2050bbF3A0c054402dd",
+          "input": "0x",
+          "output": "0xcdfb7d322961af3acae7a8f7ee8b69c205b36f576cc5b077f170c7eb8ecbe3ea",
+          "block": 26702095
+        }
+      ]
+    },
+    {
+      "action": "forced_transfer",
+      "status": "not_found",
+      "contract": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+      "holders": [],
+      "delaySeconds": null,
+      "reason": "the token has no function known for this action",
+      "evidence": [
+        {
+          "kind": "code",
+          "to": "0x43506849D7C04F9138D1A2050bbF3A0c054402dd",
+          "input": "0x",
+          "output": "0xcdfb7d322961af3acae7a8f7ee8b69c205b36f576cc5b077f170c7eb8ecbe3ea",
+          "block": 26702095
+        }
+      ]
+    },
+    {
+      "action": "allowlist",
+      "status": "not_found",
+      "contract": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+      "holders": [],
+      "delaySeconds": null,
+      "reason": "the token has no function known for this action",
+      "evidence": [
+        {
+          "kind": "code",
+          "to": "0x43506849D7C04F9138D1A2050bbF3A0c054402dd",
+          "input": "0x",
+          "output": "0xcdfb7d322961af3acae7a8f7ee8b69c205b36f576cc5b077f170c7eb8ecbe3ea",
+          "block": 26702095
+        }
+      ]
+    },
+    {
+      "action": "blocklist",
+      "status": "confirmed",
+      "contract": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+      "functions": [
+        "blacklist(address)"
+      ],
+      "mechanism": "address",
+      "via": "blacklister()",
+      "holders": [
+        {
+          "address": "0x0A06BE16275B95a7d2567fBdAE118b36C7DA78F9",
+          "kind": "eoa"
+        }
+      ],
+      "delaySeconds": null,
+      "evidence": [
+        {
+          "kind": "call",
+          "from": "0x3fCF427Be85054A386b044DCe35FE40eeaAD2984",
+          "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "input": "0xf9f92be40000000000000000000000005778f85addadfc2c94e314b2ce714468b1592a38",
+          "output": "0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000002c426c61636b6c69737461626c653a2063616c6c6572206973206e6f742074686520626c61636b6c69737465720000000000000000000000000000000000000000",
+          "reverted": true,
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "input": "0xbd102430",
+          "output": "0x0000000000000000000000000a06be16275b95a7d2567fbdae118b36c7da78f9",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "from": "0x0A06BE16275B95a7d2567fBdAE118b36C7DA78F9",
+          "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "input": "0xf9f92be40000000000000000000000005778f85addadfc2c94e314b2ce714468b1592a38",
+          "output": "0x",
+          "block": 26702095
+        },
+        {
+          "kind": "code",
+          "to": "0x0A06BE16275B95a7d2567fBdAE118b36C7DA78F9",
+          "input": "0x",
+          "output": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470",
+          "block": 26702095
+        }
+      ]
+    },
+    {
+      "action": "upgrade",
+      "status": "confirmed",
+      "contract": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+      "mechanism": "proxy_admin",
+      "via": "proxy admin slot",
+      "holders": [
+        {
+          "address": "0x807a96288A1A408dBC13DE2b1d087d10356395d2",
+          "kind": "eoa"
+        }
+      ],
+      "delaySeconds": null,
+      "evidence": [
+        {
+          "kind": "code",
+          "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "input": "0x",
+          "output": "0xd80d4b7c890cb9d6a4893e6b52bc34b56b25335cb13716e0d1d31383e6b41505",
+          "block": 26702095
+        },
+        {
+          "kind": "storage",
+          "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "input": "0x7050c9e0f4ca769c69bd3a8ef740bc37934f8e2c036e5a723fd8ee048ed3f8c3",
+          "output": "0x00000000000000000000000043506849d7c04f9138d1a2050bbf3a0c054402dd",
+          "block": 26702095
+        },
+        {
+          "kind": "storage",
+          "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "input": "0x10d6a54a4754c8869d6886b5f5d7fbfa5b4522237ea5c60d11bc4e7a1ff9390b",
+          "output": "0x000000000000000000000000807a96288a1a408dbc13de2b1d087d10356395d2",
+          "block": 26702095
+        },
+        {
+          "kind": "code",
+          "to": "0x807a96288A1A408dBC13DE2b1d087d10356395d2",
+          "input": "0x",
+          "output": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470",
+          "block": 26702095
+        }
+      ]
+    },
+    {
+      "action": "role_admin",
+      "status": "confirmed",
+      "contract": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+      "functions": [
+        "transferOwnership(address)",
+        "updateMasterMinter(address)",
+        "updatePauser(address)",
+        "updateBlacklister(address)"
+      ],
+      "mechanism": "owner",
+      "via": "owner()",
+      "holders": [
+        {
+          "address": "0xFcb19e6a322b27c06842A71e8c725399f049AE3a",
+          "kind": "eoa"
+        }
+      ],
+      "delaySeconds": null,
+      "evidence": [
+        {
+          "kind": "call",
+          "from": "0x3fCF427Be85054A386b044DCe35FE40eeaAD2984",
+          "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "input": "0xf2fde38b0000000000000000000000005778f85addadfc2c94e314b2ce714468b1592a38",
+          "output": "0x08c379a0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000204f776e61626c653a2063616c6c6572206973206e6f7420746865206f776e6572",
+          "reverted": true,
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "input": "0x8da5cb5b",
+          "output": "0x000000000000000000000000fcb19e6a322b27c06842a71e8c725399f049ae3a",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "from": "0xFcb19e6a322b27c06842A71e8c725399f049AE3a",
+          "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "input": "0xf2fde38b0000000000000000000000005778f85addadfc2c94e314b2ce714468b1592a38",
+          "output": "0x",
+          "block": 26702095
+        },
+        {
+          "kind": "code",
+          "to": "0xFcb19e6a322b27c06842A71e8c725399f049AE3a",
+          "input": "0x",
+          "output": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "from": "0x3fCF427Be85054A386b044DCe35FE40eeaAD2984",
+          "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "input": "0xaa20e1e40000000000000000000000005778f85addadfc2c94e314b2ce714468b1592a38",
+          "output": "0x08c379a0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000204f776e61626c653a2063616c6c6572206973206e6f7420746865206f776e6572",
+          "reverted": true,
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "input": "0x8da5cb5b",
+          "output": "0x000000000000000000000000fcb19e6a322b27c06842a71e8c725399f049ae3a",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "from": "0xFcb19e6a322b27c06842A71e8c725399f049AE3a",
+          "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "input": "0xaa20e1e40000000000000000000000005778f85addadfc2c94e314b2ce714468b1592a38",
+          "output": "0x",
+          "block": 26702095
+        },
+        {
+          "kind": "code",
+          "to": "0xFcb19e6a322b27c06842A71e8c725399f049AE3a",
+          "input": "0x",
+          "output": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "from": "0x3fCF427Be85054A386b044DCe35FE40eeaAD2984",
+          "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "input": "0x554bab3c0000000000000000000000005778f85addadfc2c94e314b2ce714468b1592a38",
+          "output": "0x08c379a0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000204f776e61626c653a2063616c6c6572206973206e6f7420746865206f776e6572",
+          "reverted": true,
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "input": "0x8da5cb5b",
+          "output": "0x000000000000000000000000fcb19e6a322b27c06842a71e8c725399f049ae3a",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "from": "0xFcb19e6a322b27c06842A71e8c725399f049AE3a",
+          "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "input": "0x554bab3c0000000000000000000000005778f85addadfc2c94e314b2ce714468b1592a38",
+          "output": "0x",
+          "block": 26702095
+        },
+        {
+          "kind": "code",
+          "to": "0xFcb19e6a322b27c06842A71e8c725399f049AE3a",
+          "input": "0x",
+          "output": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "from": "0x3fCF427Be85054A386b044DCe35FE40eeaAD2984",
+          "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "input": "0xad38bf220000000000000000000000005778f85addadfc2c94e314b2ce714468b1592a38",
+          "output": "0x08c379a0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000204f776e61626c653a2063616c6c6572206973206e6f7420746865206f776e6572",
+          "reverted": true,
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "input": "0x8da5cb5b",
+          "output": "0x000000000000000000000000fcb19e6a322b27c06842a71e8c725399f049ae3a",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "from": "0xFcb19e6a322b27c06842A71e8c725399f049AE3a",
+          "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "input": "0xad38bf220000000000000000000000005778f85addadfc2c94e314b2ce714468b1592a38",
+          "output": "0x",
+          "block": 26702095
+        },
+        {
+          "kind": "code",
+          "to": "0xFcb19e6a322b27c06842A71e8c725399f049AE3a",
+          "input": "0x",
+          "output": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470",
+          "block": 26702095
+        }
+      ]
+    },
+    {
+      "action": "role_admin",
+      "status": "confirmed",
+      "contract": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+      "functions": [
+        "configureMinter(address,uint256)"
+      ],
+      "mechanism": "address",
+      "via": "masterMinter()",
+      "holders": [
+        {
+          "address": "0xE982615d461DD5cD06575BbeA87624fda4e3de17",
+          "kind": "contract",
+          "controllers": [
+            {
+              "address": "0xC1d9fe41D19Dd52cb3Ae5d1D3b0030B5D498c704",
+              "kind": "eoa"
+            }
+          ]
+        }
+      ],
+      "delaySeconds": null,
+      "evidence": [
+        {
+          "kind": "call",
+          "from": "0x3fCF427Be85054A386b044DCe35FE40eeaAD2984",
+          "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "input": "0x4e44d9560000000000000000000000005778f85addadfc2c94e314b2ce714468b1592a380000000000000000000000000000000000000000000000000000000000000001",
+          "output": "0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000002946696174546f6b656e3a2063616c6c6572206973206e6f7420746865206d61737465724d696e7465720000000000000000000000000000000000000000000000",
+          "reverted": true,
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "input": "0x35d99f35",
+          "output": "0x000000000000000000000000e982615d461dd5cd06575bbea87624fda4e3de17",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "from": "0xE982615d461DD5cD06575BbeA87624fda4e3de17",
+          "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "input": "0x4e44d9560000000000000000000000005778f85addadfc2c94e314b2ce714468b1592a380000000000000000000000000000000000000000000000000000000000000001",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000000001",
+          "block": 26702095
+        },
+        {
+          "kind": "code",
+          "to": "0xE982615d461DD5cD06575BbeA87624fda4e3de17",
+          "input": "0x",
+          "output": "0x02fdd843a6e0369ab3914b7f7900a2198234700330badd0c59912f81661bb811",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0xE982615d461DD5cD06575BbeA87624fda4e3de17",
+          "input": "0x8da5cb5b",
+          "output": "0x000000000000000000000000c1d9fe41d19dd52cb3ae5d1d3b0030b5d498c704",
+          "block": 26702095
+        },
+        {
+          "kind": "code",
+          "to": "0xC1d9fe41D19Dd52cb3Ae5d1D3b0030B5D498c704",
+          "input": "0x",
+          "output": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470",
+          "block": 26702095
+        }
+      ]
+    },
+    {
+      "action": "auditor_change",
+      "status": "not_found",
+      "contract": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+      "holders": [],
+      "delaySeconds": null,
+      "reason": "applies only to DevLab platform tokens",
+      "evidence": [
+        {
+          "kind": "code",
+          "to": "0x43506849D7C04F9138D1A2050bbF3A0c054402dd",
+          "input": "0x",
+          "output": "0xcdfb7d322961af3acae7a8f7ee8b69c205b36f576cc5b077f170c7eb8ecbe3ea",
+          "block": 26702095
+        }
+      ]
+    }
+  ],
+  "roles": [],
+  "upgradeability": {
+    "status": "confirmed",
+    "pattern": "zeppelinos",
+    "implementation": "0x43506849D7C04F9138D1A2050bbF3A0c054402dd",
+    "admin": {
+      "address": "0x807a96288A1A408dBC13DE2b1d087d10356395d2",
+      "kind": "eoa"
+    },
+    "evidence": [
+      {
+        "kind": "code",
+        "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+        "input": "0x",
+        "output": "0xd80d4b7c890cb9d6a4893e6b52bc34b56b25335cb13716e0d1d31383e6b41505",
+        "block": 26702095
+      },
+      {
+        "kind": "storage",
+        "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+        "input": "0x7050c9e0f4ca769c69bd3a8ef740bc37934f8e2c036e5a723fd8ee048ed3f8c3",
+        "output": "0x00000000000000000000000043506849d7c04f9138d1a2050bbf3a0c054402dd",
+        "block": 26702095
+      },
+      {
+        "kind": "storage",
+        "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+        "input": "0x10d6a54a4754c8869d6886b5f5d7fbfa5b4522237ea5c60d11bc4e7a1ff9390b",
+        "output": "0x000000000000000000000000807a96288a1a408dbc13de2b1d087d10356395d2",
+        "block": 26702095
+      }
+    ]
+  },
+  "dependencies": [],
+  "disclosure": {
+    "status": "not_found",
+    "evidence": []
+  },
+  "unrecognizedFunctions": [],
+  "limitations": [
+    "the node did not give the full event history of 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48, so addresses confirmed by isMinter(address) could not be listed",
+    "only addresses the tool found are listed; a contract can have other holders of a right",
+    "rights are confirmed by simulated calls, which a contract can detect and answer differently",
+    "not every dependency on oracles, bridges and other contracts is found"
+  ]
+}

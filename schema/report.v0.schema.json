@@ -1,0 +1,529 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/DevLab-RWA/rwa-inspect/main/schema/report.v0.schema.json",
+  "title": "rwa-inspect report v0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "tool",
+    "subject",
+    "standards",
+    "controls",
+    "roles",
+    "upgradeability",
+    "dependencies",
+    "disclosure",
+    "unrecognizedFunctions",
+    "limitations"
+  ],
+  "properties": {
+    "schema": {
+      "const": "rwa-inspect/report/v0"
+    },
+    "tool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "version"
+      ],
+      "properties": {
+        "name": {
+          "const": "rwa-inspect"
+        },
+        "version": {
+          "type": "string"
+        }
+      }
+    },
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "chainId",
+        "address",
+        "block",
+        "blockHash",
+        "blockTime",
+        "name",
+        "symbol",
+        "decimals",
+        "totalSupply",
+        "paused"
+      ],
+      "properties": {
+        "chainId": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "address": {
+          "$ref": "#/$defs/address"
+        },
+        "block": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "blockHash": {
+          "$ref": "#/$defs/hash"
+        },
+        "blockTime": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "name": {
+          "type": "string"
+        },
+        "symbol": {
+          "type": "string"
+        },
+        "decimals": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 255
+        },
+        "totalSupply": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)$"
+        },
+        "paused": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      }
+    },
+    "standards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "status",
+          "evidence"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/$defs/status"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/evidence"
+            }
+          }
+        }
+      }
+    },
+    "controls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "action",
+          "status",
+          "holders",
+          "delaySeconds",
+          "evidence"
+        ],
+        "properties": {
+          "action": {
+            "enum": [
+              "mint",
+              "burn",
+              "pause",
+              "freeze",
+              "forced_transfer",
+              "allowlist",
+              "blocklist",
+              "upgrade",
+              "role_admin",
+              "auditor_change"
+            ]
+          },
+          "status": {
+            "$ref": "#/$defs/status"
+          },
+          "contract": {
+            "$ref": "#/$defs/address"
+          },
+          "functions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "mechanism": {
+            "enum": [
+              "owner",
+              "role",
+              "agent",
+              "address",
+              "auditor_signature",
+              "proxy_admin",
+              "token_holder",
+              "anyone"
+            ]
+          },
+          "via": {
+            "type": "string"
+          },
+          "holders": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/holder"
+            }
+          },
+          "delaySeconds": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "pending": {
+            "$ref": "#/$defs/pending"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/evidence"
+            }
+          }
+        }
+      }
+    },
+    "roles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "contract",
+          "hash",
+          "status",
+          "members",
+          "evidence"
+        ],
+        "properties": {
+          "contract": {
+            "$ref": "#/$defs/address"
+          },
+          "hash": {
+            "$ref": "#/$defs/hash"
+          },
+          "name": {
+            "type": "string"
+          },
+          "adminRole": {
+            "$ref": "#/$defs/hash"
+          },
+          "status": {
+            "$ref": "#/$defs/status"
+          },
+          "members": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/address"
+            }
+          },
+          "reason": {
+            "type": "string"
+          },
+          "pending": {
+            "$ref": "#/$defs/pending"
+          },
+          "transferDelaySeconds": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/evidence"
+            }
+          }
+        }
+      }
+    },
+    "upgradeability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "evidence"
+      ],
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "pattern": {
+          "enum": [
+            "eip1967-transparent",
+            "eip1967-uups",
+            "eip1967",
+            "eip1967-beacon",
+            "zeppelinos",
+            "eip1822",
+            "erc3643-authority",
+            "eip2535-diamond",
+            "eip1167-clone",
+            "named-target",
+            "redirect"
+          ]
+        },
+        "implementation": {
+          "$ref": "#/$defs/address"
+        },
+        "beacon": {
+          "$ref": "#/$defs/address"
+        },
+        "admin": {
+          "$ref": "#/$defs/holder"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        }
+      }
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "address",
+          "status",
+          "via",
+          "evidence"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "oracle",
+              "price_strategy",
+              "vault",
+              "supply_controller",
+              "compliance_registry",
+              "identity_registry",
+              "compliance"
+            ]
+          },
+          "address": {
+            "$ref": "#/$defs/address"
+          },
+          "status": {
+            "$ref": "#/$defs/status"
+          },
+          "via": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "ageSeconds": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "reason": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/evidence"
+            }
+          }
+        }
+      }
+    },
+    "disclosure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "evidence"
+      ],
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "uri": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        }
+      }
+    },
+    "unrecognizedFunctions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^0x[0-9a-f]{8}$"
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "status": {
+      "enum": [
+        "confirmed",
+        "not_found",
+        "undetermined"
+      ]
+    },
+    "address": {
+      "type": "string",
+      "pattern": "^0x[0-9a-fA-F]{40}$"
+    },
+    "hash": {
+      "type": "string",
+      "pattern": "^0x[0-9a-f]{64}$"
+    },
+    "hex": {
+      "type": "string",
+      "pattern": "^0x([0-9a-f]{2})*$"
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "to",
+        "input",
+        "output",
+        "block"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "call",
+            "code",
+            "storage",
+            "log"
+          ]
+        },
+        "from": {
+          "$ref": "#/$defs/address"
+        },
+        "to": {
+          "$ref": "#/$defs/address"
+        },
+        "input": {
+          "$ref": "#/$defs/hex"
+        },
+        "output": {
+          "$ref": "#/$defs/hex"
+        },
+        "reverted": {
+          "type": "boolean"
+        },
+        "block": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "pending": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "address"
+      ],
+      "properties": {
+        "address": {
+          "$ref": "#/$defs/address"
+        },
+        "effectiveAt": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "holder": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "address",
+        "kind"
+      ],
+      "properties": {
+        "address": {
+          "$ref": "#/$defs/address"
+        },
+        "kind": {
+          "enum": [
+            "eoa",
+            "safe",
+            "multisig",
+            "timelock",
+            "contract",
+            "renounced"
+          ]
+        },
+        "threshold": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "owners": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "modules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/address"
+          }
+        },
+        "delaySeconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "delegatedTo": {
+          "$ref": "#/$defs/address"
+        },
+        "controllers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/holder"
+          }
+        }
+      }
+    }
+  }
+}

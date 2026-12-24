@@ -1,0 +1,9 @@
+[profile.default]
+src = "."
+out = "out"
+solc_version = "0.8.24"
+optimizer = true
+allow_paths = ["../../../.deps"]
+remappings = [
+    "@openzeppelin/contracts/=../../../.deps/rwa-platform-evm/contracts/lib/openzeppelin-contracts/contracts/",
+]

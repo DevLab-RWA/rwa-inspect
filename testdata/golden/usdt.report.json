@@ -1,0 +1,592 @@
+{
+  "schema": "rwa-inspect/report/v0",
+  "tool": {
+    "name": "rwa-inspect",
+    "version": "golden"
+  },
+  "subject": {
+    "chainId": 1,
+    "address": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+    "block": 26702095,
+    "blockHash": "0xf5a1fe95a63692d1d7dc3b83216317d39e405e5e25706b78961609abb86d2172",
+    "blockTime": 1798137815,
+    "name": "Tether USD",
+    "symbol": "USDT",
+    "decimals": 6,
+    "totalSupply": "80279376348628200",
+    "paused": false
+  },
+  "standards": [
+    {
+      "id": "erc-20",
+      "status": "confirmed",
+      "evidence": [
+        {
+          "kind": "call",
+          "to": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+          "input": "0x18160ddd",
+          "output": "0x000000000000000000000000000000000000000000000000011d35aade0cc4e8",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+          "input": "0x70a082310000000000000000000000005778f85addadfc2c94e314b2ce714468b1592a38",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+          "input": "0xdd62ed3e0000000000000000000000005778f85addadfc2c94e314b2ce714468b1592a38000000000000000000000000bcd60e90976e568d5cb2720d58f5fd46ee49434b",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "block": 26702095
+        }
+      ]
+    },
+    {
+      "id": "erc-7943",
+      "status": "not_found",
+      "evidence": []
+    },
+    {
+      "id": "erc-3643",
+      "status": "not_found",
+      "evidence": []
+    },
+    {
+      "id": "erc-1400",
+      "status": "not_found",
+      "evidence": []
+    },
+    {
+      "id": "ownable",
+      "status": "confirmed",
+      "evidence": [
+        {
+          "kind": "call",
+          "to": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+          "input": "0x8da5cb5b",
+          "output": "0x000000000000000000000000c6cde7c39eb2f0f0095f41570af89efc2c1ea828",
+          "block": 26702095
+        }
+      ]
+    },
+    {
+      "id": "ownable-2step",
+      "status": "not_found",
+      "evidence": []
+    },
+    {
+      "id": "access-control",
+      "status": "not_found",
+      "evidence": []
+    },
+    {
+      "id": "access-control-enumerable",
+      "status": "not_found",
+      "evidence": []
+    },
+    {
+      "id": "access-control-default-admin-rules",
+      "status": "not_found",
+      "evidence": []
+    },
+    {
+      "id": "pausable",
+      "status": "confirmed",
+      "evidence": [
+        {
+          "kind": "call",
+          "to": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+          "input": "0x5c975abb",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "block": 26702095
+        }
+      ]
+    },
+    {
+      "id": "fiat-token",
+      "status": "not_found",
+      "evidence": []
+    },
+    {
+      "id": "devlab-rwa-platform",
+      "status": "not_found",
+      "evidence": []
+    }
+  ],
+  "controls": [
+    {
+      "action": "mint",
+      "status": "confirmed",
+      "contract": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+      "functions": [
+        "issue(uint256)"
+      ],
+      "mechanism": "owner",
+      "via": "owner()",
+      "holders": [
+        {
+          "address": "0xC6CDE7C39eB2f0F0095F41570af89eFC2C1Ea828",
+          "kind": "multisig",
+          "threshold": 3,
+          "owners": 6
+        }
+      ],
+      "delaySeconds": null,
+      "evidence": [
+        {
+          "kind": "call",
+          "from": "0x3fCF427Be85054A386b044DCe35FE40eeaAD2984",
+          "to": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+          "input": "0xcc872b660000000000000000000000000000000000000000000000000000000000000001",
+          "output": "0x",
+          "reverted": true,
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+          "input": "0x8da5cb5b",
+          "output": "0x000000000000000000000000c6cde7c39eb2f0f0095f41570af89efc2c1ea828",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "from": "0xC6CDE7C39eB2f0F0095F41570af89eFC2C1Ea828",
+          "to": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+          "input": "0xcc872b660000000000000000000000000000000000000000000000000000000000000001",
+          "output": "0x",
+          "block": 26702095
+        },
+        {
+          "kind": "code",
+          "to": "0xC6CDE7C39eB2f0F0095F41570af89eFC2C1Ea828",
+          "input": "0x",
+          "output": "0x621a994556d636b7de0b2f1fad36188c978abc119bc04832ad8b0976331cf85a",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0xC6CDE7C39eB2f0F0095F41570af89eFC2C1Ea828",
+          "input": "0xdc8452cd",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000000003",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0xC6CDE7C39eB2f0F0095F41570af89eFC2C1Ea828",
+          "input": "0xa0e67e2b",
+          "output": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000006000000000000000000000000ac3b242e2e561da9f4ce34746e67d004e6341fa0000000000000000000000000ee5207d3c88562fc814496af0845b34cfd4afc8c00000000000000000000000061d5a4d5bd270e59e9320243e574288e2a199fed00000000000000000000000025bb61643e4881147e6aabb65e6dd45cf29041550000000000000000000000004096a34e582664f969753b34da6e72d55b3c85c10000000000000000000000004d915dd2c56814bd3db51a1da35b302bcc9c8973",
+          "block": 26702095
+        }
+      ]
+    },
+    {
+      "action": "burn",
+      "status": "undetermined",
+      "contract": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+      "functions": [
+        "redeem(uint256)"
+      ],
+      "holders": [],
+      "delaySeconds": null,
+      "reason": "the function exists, but it is not clear whether only some addresses can call it",
+      "evidence": [
+        {
+          "kind": "call",
+          "from": "0x3fCF427Be85054A386b044DCe35FE40eeaAD2984",
+          "to": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+          "input": "0xdb006a750000000000000000000000000000000000000000000000000000000000000001",
+          "output": "0x",
+          "reverted": true,
+          "block": 26702095
+        }
+      ]
+    },
+    {
+      "action": "burn",
+      "status": "undetermined",
+      "contract": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+      "functions": [
+        "destroyBlackFunds(address)"
+      ],
+      "holders": [],
+      "delaySeconds": null,
+      "reason": "the function exists, but who can call it was not found",
+      "evidence": [
+        {
+          "kind": "call",
+          "from": "0x3fCF427Be85054A386b044DCe35FE40eeaAD2984",
+          "to": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+          "input": "0xf3bdc2280000000000000000000000005778f85addadfc2c94e314b2ce714468b1592a38",
+          "output": "0x",
+          "reverted": true,
+          "block": 26702095
+        }
+      ]
+    },
+    {
+      "action": "pause",
+      "status": "confirmed",
+      "contract": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+      "functions": [
+        "pause()"
+      ],
+      "mechanism": "owner",
+      "via": "owner()",
+      "holders": [
+        {
+          "address": "0xC6CDE7C39eB2f0F0095F41570af89eFC2C1Ea828",
+          "kind": "multisig",
+          "threshold": 3,
+          "owners": 6
+        }
+      ],
+      "delaySeconds": null,
+      "evidence": [
+        {
+          "kind": "call",
+          "from": "0x3fCF427Be85054A386b044DCe35FE40eeaAD2984",
+          "to": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+          "input": "0x8456cb59",
+          "output": "0x",
+          "reverted": true,
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+          "input": "0x8da5cb5b",
+          "output": "0x000000000000000000000000c6cde7c39eb2f0f0095f41570af89efc2c1ea828",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "from": "0xC6CDE7C39eB2f0F0095F41570af89eFC2C1Ea828",
+          "to": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+          "input": "0x8456cb59",
+          "output": "0x",
+          "block": 26702095
+        },
+        {
+          "kind": "code",
+          "to": "0xC6CDE7C39eB2f0F0095F41570af89eFC2C1Ea828",
+          "input": "0x",
+          "output": "0x621a994556d636b7de0b2f1fad36188c978abc119bc04832ad8b0976331cf85a",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0xC6CDE7C39eB2f0F0095F41570af89eFC2C1Ea828",
+          "input": "0xdc8452cd",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000000003",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0xC6CDE7C39eB2f0F0095F41570af89eFC2C1Ea828",
+          "input": "0xa0e67e2b",
+          "output": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000006000000000000000000000000ac3b242e2e561da9f4ce34746e67d004e6341fa0000000000000000000000000ee5207d3c88562fc814496af0845b34cfd4afc8c00000000000000000000000061d5a4d5bd270e59e9320243e574288e2a199fed00000000000000000000000025bb61643e4881147e6aabb65e6dd45cf29041550000000000000000000000004096a34e582664f969753b34da6e72d55b3c85c10000000000000000000000004d915dd2c56814bd3db51a1da35b302bcc9c8973",
+          "block": 26702095
+        }
+      ]
+    },
+    {
+      "action": "freeze",
+      "status": "undetermined",
+      "contract": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+      "holders": [],
+      "delaySeconds": null,
+      "reason": "no known function, but some functions are not recognized",
+      "evidence": [
+        {
+          "kind": "code",
+          "to": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+          "input": "0x",
+          "output": "0xb44fb4e949d0f78f87f79ee46428f23a2a5713ce6fc6e0beb3dda78c2ac1ea55",
+          "block": 26702095
+        }
+      ]
+    },
+    {
+      "action": "forced_transfer",
+      "status": "undetermined",
+      "contract": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+      "holders": [],
+      "delaySeconds": null,
+      "reason": "no known function, but some functions are not recognized",
+      "evidence": [
+        {
+          "kind": "code",
+          "to": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+          "input": "0x",
+          "output": "0xb44fb4e949d0f78f87f79ee46428f23a2a5713ce6fc6e0beb3dda78c2ac1ea55",
+          "block": 26702095
+        }
+      ]
+    },
+    {
+      "action": "allowlist",
+      "status": "undetermined",
+      "contract": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+      "holders": [],
+      "delaySeconds": null,
+      "reason": "no known function, but some functions are not recognized",
+      "evidence": [
+        {
+          "kind": "code",
+          "to": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+          "input": "0x",
+          "output": "0xb44fb4e949d0f78f87f79ee46428f23a2a5713ce6fc6e0beb3dda78c2ac1ea55",
+          "block": 26702095
+        }
+      ]
+    },
+    {
+      "action": "blocklist",
+      "status": "confirmed",
+      "contract": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+      "functions": [
+        "addBlackList(address)"
+      ],
+      "mechanism": "owner",
+      "via": "owner()",
+      "holders": [
+        {
+          "address": "0xC6CDE7C39eB2f0F0095F41570af89eFC2C1Ea828",
+          "kind": "multisig",
+          "threshold": 3,
+          "owners": 6
+        }
+      ],
+      "delaySeconds": null,
+      "evidence": [
+        {
+          "kind": "call",
+          "from": "0x3fCF427Be85054A386b044DCe35FE40eeaAD2984",
+          "to": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+          "input": "0x0ecb93c00000000000000000000000005778f85addadfc2c94e314b2ce714468b1592a38",
+          "output": "0x",
+          "reverted": true,
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+          "input": "0x8da5cb5b",
+          "output": "0x000000000000000000000000c6cde7c39eb2f0f0095f41570af89efc2c1ea828",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "from": "0xC6CDE7C39eB2f0F0095F41570af89eFC2C1Ea828",
+          "to": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+          "input": "0x0ecb93c00000000000000000000000005778f85addadfc2c94e314b2ce714468b1592a38",
+          "output": "0x",
+          "block": 26702095
+        },
+        {
+          "kind": "code",
+          "to": "0xC6CDE7C39eB2f0F0095F41570af89eFC2C1Ea828",
+          "input": "0x",
+          "output": "0x621a994556d636b7de0b2f1fad36188c978abc119bc04832ad8b0976331cf85a",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0xC6CDE7C39eB2f0F0095F41570af89eFC2C1Ea828",
+          "input": "0xdc8452cd",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000000003",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0xC6CDE7C39eB2f0F0095F41570af89eFC2C1Ea828",
+          "input": "0xa0e67e2b",
+          "output": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000006000000000000000000000000ac3b242e2e561da9f4ce34746e67d004e6341fa0000000000000000000000000ee5207d3c88562fc814496af0845b34cfd4afc8c00000000000000000000000061d5a4d5bd270e59e9320243e574288e2a199fed00000000000000000000000025bb61643e4881147e6aabb65e6dd45cf29041550000000000000000000000004096a34e582664f969753b34da6e72d55b3c85c10000000000000000000000004d915dd2c56814bd3db51a1da35b302bcc9c8973",
+          "block": 26702095
+        }
+      ]
+    },
+    {
+      "action": "upgrade",
+      "status": "confirmed",
+      "contract": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+      "functions": [
+        "deprecate(address)"
+      ],
+      "mechanism": "owner",
+      "via": "owner()",
+      "holders": [
+        {
+          "address": "0xC6CDE7C39eB2f0F0095F41570af89eFC2C1Ea828",
+          "kind": "multisig",
+          "threshold": 3,
+          "owners": 6
+        }
+      ],
+      "delaySeconds": null,
+      "evidence": [
+        {
+          "kind": "call",
+          "from": "0x3fCF427Be85054A386b044DCe35FE40eeaAD2984",
+          "to": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+          "input": "0x0753c30c000000000000000000000000bcd60e90976e568d5cb2720d58f5fd46ee49434b",
+          "output": "0x",
+          "reverted": true,
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+          "input": "0x8da5cb5b",
+          "output": "0x000000000000000000000000c6cde7c39eb2f0f0095f41570af89efc2c1ea828",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "from": "0xC6CDE7C39eB2f0F0095F41570af89eFC2C1Ea828",
+          "to": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+          "input": "0x0753c30c000000000000000000000000bcd60e90976e568d5cb2720d58f5fd46ee49434b",
+          "output": "0x",
+          "block": 26702095
+        },
+        {
+          "kind": "code",
+          "to": "0xC6CDE7C39eB2f0F0095F41570af89eFC2C1Ea828",
+          "input": "0x",
+          "output": "0x621a994556d636b7de0b2f1fad36188c978abc119bc04832ad8b0976331cf85a",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0xC6CDE7C39eB2f0F0095F41570af89eFC2C1Ea828",
+          "input": "0xdc8452cd",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000000003",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0xC6CDE7C39eB2f0F0095F41570af89eFC2C1Ea828",
+          "input": "0xa0e67e2b",
+          "output": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000006000000000000000000000000ac3b242e2e561da9f4ce34746e67d004e6341fa0000000000000000000000000ee5207d3c88562fc814496af0845b34cfd4afc8c00000000000000000000000061d5a4d5bd270e59e9320243e574288e2a199fed00000000000000000000000025bb61643e4881147e6aabb65e6dd45cf29041550000000000000000000000004096a34e582664f969753b34da6e72d55b3c85c10000000000000000000000004d915dd2c56814bd3db51a1da35b302bcc9c8973",
+          "block": 26702095
+        }
+      ]
+    },
+    {
+      "action": "role_admin",
+      "status": "confirmed",
+      "contract": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+      "functions": [
+        "transferOwnership(address)"
+      ],
+      "mechanism": "owner",
+      "via": "owner()",
+      "holders": [
+        {
+          "address": "0xC6CDE7C39eB2f0F0095F41570af89eFC2C1Ea828",
+          "kind": "multisig",
+          "threshold": 3,
+          "owners": 6
+        }
+      ],
+      "delaySeconds": null,
+      "evidence": [
+        {
+          "kind": "call",
+          "from": "0x3fCF427Be85054A386b044DCe35FE40eeaAD2984",
+          "to": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+          "input": "0xf2fde38b0000000000000000000000005778f85addadfc2c94e314b2ce714468b1592a38",
+          "output": "0x",
+          "reverted": true,
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+          "input": "0x8da5cb5b",
+          "output": "0x000000000000000000000000c6cde7c39eb2f0f0095f41570af89efc2c1ea828",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "from": "0xC6CDE7C39eB2f0F0095F41570af89eFC2C1Ea828",
+          "to": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+          "input": "0xf2fde38b0000000000000000000000005778f85addadfc2c94e314b2ce714468b1592a38",
+          "output": "0x",
+          "block": 26702095
+        },
+        {
+          "kind": "code",
+          "to": "0xC6CDE7C39eB2f0F0095F41570af89eFC2C1Ea828",
+          "input": "0x",
+          "output": "0x621a994556d636b7de0b2f1fad36188c978abc119bc04832ad8b0976331cf85a",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0xC6CDE7C39eB2f0F0095F41570af89eFC2C1Ea828",
+          "input": "0xdc8452cd",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000000003",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0xC6CDE7C39eB2f0F0095F41570af89eFC2C1Ea828",
+          "input": "0xa0e67e2b",
+          "output": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000006000000000000000000000000ac3b242e2e561da9f4ce34746e67d004e6341fa0000000000000000000000000ee5207d3c88562fc814496af0845b34cfd4afc8c00000000000000000000000061d5a4d5bd270e59e9320243e574288e2a199fed00000000000000000000000025bb61643e4881147e6aabb65e6dd45cf29041550000000000000000000000004096a34e582664f969753b34da6e72d55b3c85c10000000000000000000000004d915dd2c56814bd3db51a1da35b302bcc9c8973",
+          "block": 26702095
+        }
+      ]
+    },
+    {
+      "action": "auditor_change",
+      "status": "not_found",
+      "contract": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+      "holders": [],
+      "delaySeconds": null,
+      "reason": "applies only to DevLab platform tokens",
+      "evidence": [
+        {
+          "kind": "code",
+          "to": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+          "input": "0x",
+          "output": "0xb44fb4e949d0f78f87f79ee46428f23a2a5713ce6fc6e0beb3dda78c2ac1ea55",
+          "block": 26702095
+        }
+      ]
+    }
+  ],
+  "roles": [],
+  "upgradeability": {
+    "status": "confirmed",
+    "pattern": "redirect",
+    "reason": "the token can pass its calls to another contract",
+    "evidence": [
+      {
+        "kind": "code",
+        "to": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+        "input": "0x",
+        "output": "0xb44fb4e949d0f78f87f79ee46428f23a2a5713ce6fc6e0beb3dda78c2ac1ea55",
+        "block": 26702095
+      }
+    ]
+  },
+  "dependencies": [],
+  "disclosure": {
+    "status": "not_found",
+    "evidence": []
+  },
+  "unrecognizedFunctions": [
+    "0xc0324c77"
+  ],
+  "limitations": [
+    "functions of the token the tool does not recognize: 1; they can give other powers",
+    "only addresses the tool found are listed; a contract can have other holders of a right",
+    "rights are confirmed by simulated calls, which a contract can detect and answer differently",
+    "not every dependency on oracles, bridges and other contracts is found"
+  ]
+}

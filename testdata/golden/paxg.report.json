@@ -1,0 +1,897 @@
+{
+  "schema": "rwa-inspect/report/v0",
+  "tool": {
+    "name": "rwa-inspect",
+    "version": "golden"
+  },
+  "subject": {
+    "chainId": 1,
+    "address": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+    "block": 26702095,
+    "blockHash": "0xf5a1fe95a63692d1d7dc3b83216317d39e405e5e25706b78961609abb86d2172",
+    "blockTime": 1798137815,
+    "name": "Paxos Gold",
+    "symbol": "PAXG",
+    "decimals": 18,
+    "totalSupply": "428374670705000000000000",
+    "paused": false
+  },
+  "standards": [
+    {
+      "id": "erc-20",
+      "status": "confirmed",
+      "evidence": [
+        {
+          "kind": "call",
+          "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+          "input": "0x18160ddd",
+          "output": "0x000000000000000000000000000000000000000000005ab63cc843eb99ac1000",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+          "input": "0x70a082310000000000000000000000005778f85addadfc2c94e314b2ce714468b1592a38",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+          "input": "0xdd62ed3e0000000000000000000000005778f85addadfc2c94e314b2ce714468b1592a38000000000000000000000000bcd60e90976e568d5cb2720d58f5fd46ee49434b",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "block": 26702095
+        }
+      ]
+    },
+    {
+      "id": "erc-7943",
+      "status": "not_found",
+      "evidence": []
+    },
+    {
+      "id": "erc-3643",
+      "status": "not_found",
+      "evidence": []
+    },
+    {
+      "id": "erc-1400",
+      "status": "not_found",
+      "evidence": []
+    },
+    {
+      "id": "ownable",
+      "status": "confirmed",
+      "evidence": [
+        {
+          "kind": "call",
+          "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+          "input": "0x8da5cb5b",
+          "output": "0x0000000000000000000000006d8b8f7ebd9860e80694665f05033df06ddc3acc",
+          "block": 26702095
+        }
+      ]
+    },
+    {
+      "id": "ownable-2step",
+      "status": "not_found",
+      "evidence": []
+    },
+    {
+      "id": "access-control",
+      "status": "confirmed",
+      "evidence": [
+        {
+          "kind": "call",
+          "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+          "input": "0x91d14854d6b9c944cf9d64523d8e6e58d63eb3291fdbe6d198284aadaf600d297a0119890000000000000000000000003fcf427be85054a386b044dce35fe40eeaad2984",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+          "input": "0x248a9ca3d6b9c944cf9d64523d8e6e58d63eb3291fdbe6d198284aadaf600d297a011989",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "block": 26702095
+        }
+      ]
+    },
+    {
+      "id": "access-control-enumerable",
+      "status": "not_found",
+      "evidence": []
+    },
+    {
+      "id": "access-control-default-admin-rules",
+      "status": "confirmed",
+      "evidence": [
+        {
+          "kind": "call",
+          "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+          "input": "0x84ef8ffc",
+          "output": "0x0000000000000000000000006d8b8f7ebd9860e80694665f05033df06ddc3acc",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+          "input": "0xcc8463c8",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000002a30",
+          "block": 26702095
+        }
+      ]
+    },
+    {
+      "id": "pausable",
+      "status": "confirmed",
+      "evidence": [
+        {
+          "kind": "call",
+          "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+          "input": "0x5c975abb",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "block": 26702095
+        }
+      ]
+    },
+    {
+      "id": "fiat-token",
+      "status": "not_found",
+      "evidence": []
+    },
+    {
+      "id": "devlab-rwa-platform",
+      "status": "not_found",
+      "evidence": []
+    }
+  ],
+  "controls": [
+    {
+      "action": "mint",
+      "status": "undetermined",
+      "contract": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+      "functions": [
+        "mint(address,uint256)",
+        "increaseSupply(uint256)",
+        "increaseSupplyToAddress(uint256,address)"
+      ],
+      "holders": [],
+      "delaySeconds": null,
+      "reason": "the function exists, but who can call it was not found",
+      "evidence": [
+        {
+          "kind": "call",
+          "from": "0x3fCF427Be85054A386b044DCe35FE40eeaAD2984",
+          "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+          "input": "0x40c10f190000000000000000000000005778f85addadfc2c94e314b2ce714468b1592a380000000000000000000000000000000000000000000000000000000000000001",
+          "output": "0xdcae17500000000000000000000000003fcf427be85054a386b044dce35fe40eeaad2984",
+          "reverted": true,
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "from": "0x3fCF427Be85054A386b044DCe35FE40eeaAD2984",
+          "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+          "input": "0xb921e1630000000000000000000000000000000000000000000000000000000000000001",
+          "output": "0xdcae17500000000000000000000000003fcf427be85054a386b044dce35fe40eeaad2984",
+          "reverted": true,
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "from": "0x3fCF427Be85054A386b044DCe35FE40eeaAD2984",
+          "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+          "input": "0x076bdc3600000000000000000000000000000000000000000000000000000000000000010000000000000000000000005778f85addadfc2c94e314b2ce714468b1592a38",
+          "output": "0xdcae17500000000000000000000000003fcf427be85054a386b044dce35fe40eeaad2984",
+          "reverted": true,
+          "block": 26702095
+        }
+      ]
+    },
+    {
+      "action": "burn",
+      "status": "undetermined",
+      "contract": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+      "functions": [
+        "burn(uint256)"
+      ],
+      "holders": [],
+      "delaySeconds": null,
+      "reason": "the function exists, but it is not clear whether only some addresses can call it",
+      "evidence": [
+        {
+          "kind": "call",
+          "from": "0x3fCF427Be85054A386b044DCe35FE40eeaAD2984",
+          "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+          "input": "0x42966c680000000000000000000000000000000000000000000000000000000000000001",
+          "output": "0xdcae17500000000000000000000000003fcf427be85054a386b044dce35fe40eeaad2984",
+          "reverted": true,
+          "block": 26702095
+        }
+      ]
+    },
+    {
+      "action": "burn",
+      "status": "undetermined",
+      "contract": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+      "functions": [
+        "decreaseSupply(uint256)",
+        "decreaseSupplyFromAddress(uint256,address)"
+      ],
+      "holders": [],
+      "delaySeconds": null,
+      "reason": "the function exists, but who can call it was not found",
+      "evidence": [
+        {
+          "kind": "call",
+          "from": "0x3fCF427Be85054A386b044DCe35FE40eeaAD2984",
+          "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+          "input": "0x98e52f9a0000000000000000000000000000000000000000000000000000000000000001",
+          "output": "0xdcae17500000000000000000000000003fcf427be85054a386b044dce35fe40eeaad2984",
+          "reverted": true,
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "from": "0x3fCF427Be85054A386b044DCe35FE40eeaAD2984",
+          "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+          "input": "0x1f17c08300000000000000000000000000000000000000000000000000000000000000010000000000000000000000005778f85addadfc2c94e314b2ce714468b1592a38",
+          "output": "0xdcae17500000000000000000000000003fcf427be85054a386b044dce35fe40eeaad2984",
+          "reverted": true,
+          "block": 26702095
+        }
+      ]
+    },
+    {
+      "action": "burn",
+      "status": "undetermined",
+      "contract": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+      "functions": [
+        "wipeFrozenAddress(address)"
+      ],
+      "mechanism": "role",
+      "via": "ASSET_PROTECTION_ROLE",
+      "holders": [],
+      "delaySeconds": null,
+      "reason": "the node did not give the full event history",
+      "evidence": [
+        {
+          "kind": "call",
+          "from": "0x3fCF427Be85054A386b044DCe35FE40eeaAD2984",
+          "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+          "input": "0xe2f72f030000000000000000000000005778f85addadfc2c94e314b2ce714468b1592a38",
+          "output": "0x08c379a000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000094416363657373436f6e74726f6c3a206163636f756e7420307833666366343237626538353035346133383662303434646365333566653430656561616432393834206973206d697373696e6720726f6c6520307865336534663964373536393531353330376330636465633330326166303639613933633965333366333235323639626163373065366532323436356139373936000000000000000000000000",
+          "reverted": true,
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+          "input": "0x248a9ca3e3e4f9d7569515307c0cdec302af069a93c9e33f325269bac70e6e22465a9796",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "block": 26702095
+        }
+      ]
+    },
+    {
+      "action": "pause",
+      "status": "undetermined",
+      "contract": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+      "functions": [
+        "pause()"
+      ],
+      "mechanism": "role",
+      "via": "PAUSE_ROLE",
+      "holders": [],
+      "delaySeconds": null,
+      "reason": "the node did not give the full event history",
+      "evidence": [
+        {
+          "kind": "call",
+          "from": "0x3fCF427Be85054A386b044DCe35FE40eeaAD2984",
+          "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+          "input": "0x8456cb59",
+          "output": "0x08c379a000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000094416363657373436f6e74726f6c3a206163636f756e7420307833666366343237626538353035346133383662303434646365333566653430656561616432393834206973206d697373696e6720726f6c6520307831333963323839383034306566313639313064633966343464633639376466373933363364613736376438626339326632653331303331326238313665343664000000000000000000000000",
+          "reverted": true,
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+          "input": "0x248a9ca3139c2898040ef16910dc9f44dc697df79363da767d8bc92f2e310312b816e46d",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "block": 26702095
+        }
+      ]
+    },
+    {
+      "action": "freeze",
+      "status": "undetermined",
+      "contract": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+      "functions": [
+        "freeze(address)",
+        "freezeBatch(address[])"
+      ],
+      "mechanism": "role",
+      "via": "ASSET_PROTECTION_ROLE",
+      "holders": [],
+      "delaySeconds": null,
+      "reason": "the node did not give the full event history",
+      "evidence": [
+        {
+          "kind": "call",
+          "from": "0x3fCF427Be85054A386b044DCe35FE40eeaAD2984",
+          "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+          "input": "0x8d1fdf2f0000000000000000000000005778f85addadfc2c94e314b2ce714468b1592a38",
+          "output": "0x08c379a000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000094416363657373436f6e74726f6c3a206163636f756e7420307833666366343237626538353035346133383662303434646365333566653430656561616432393834206973206d697373696e6720726f6c6520307865336534663964373536393531353330376330636465633330326166303639613933633965333366333235323639626163373065366532323436356139373936000000000000000000000000",
+          "reverted": true,
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+          "input": "0x248a9ca3e3e4f9d7569515307c0cdec302af069a93c9e33f325269bac70e6e22465a9796",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "from": "0x3fCF427Be85054A386b044DCe35FE40eeaAD2984",
+          "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+          "input": "0x4cfd7a57000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000010000000000000000000000005778f85addadfc2c94e314b2ce714468b1592a38",
+          "output": "0x08c379a000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000094416363657373436f6e74726f6c3a206163636f756e7420307833666366343237626538353035346133383662303434646365333566653430656561616432393834206973206d697373696e6720726f6c6520307865336534663964373536393531353330376330636465633330326166303639613933633965333366333235323639626163373065366532323436356139373936000000000000000000000000",
+          "reverted": true,
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+          "input": "0x248a9ca3e3e4f9d7569515307c0cdec302af069a93c9e33f325269bac70e6e22465a9796",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "block": 26702095
+        }
+      ]
+    },
+    {
+      "action": "forced_transfer",
+      "status": "not_found",
+      "contract": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+      "holders": [],
+      "delaySeconds": null,
+      "reason": "the token has no function known for this action",
+      "evidence": [
+        {
+          "kind": "code",
+          "to": "0x7da4c5d9eCa180A03765a6d27196F2A0380fa543",
+          "input": "0x",
+          "output": "0xf70dff43d4d5870fade2b800643771cc6bbe97b975dcf90bbc7413165e51ac0c",
+          "block": 26702095
+        }
+      ]
+    },
+    {
+      "action": "allowlist",
+      "status": "not_found",
+      "contract": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+      "holders": [],
+      "delaySeconds": null,
+      "reason": "the token has no function known for this action",
+      "evidence": [
+        {
+          "kind": "code",
+          "to": "0x7da4c5d9eCa180A03765a6d27196F2A0380fa543",
+          "input": "0x",
+          "output": "0xf70dff43d4d5870fade2b800643771cc6bbe97b975dcf90bbc7413165e51ac0c",
+          "block": 26702095
+        }
+      ]
+    },
+    {
+      "action": "blocklist",
+      "status": "not_found",
+      "contract": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+      "holders": [],
+      "delaySeconds": null,
+      "reason": "the token has no function known for this action",
+      "evidence": [
+        {
+          "kind": "code",
+          "to": "0x7da4c5d9eCa180A03765a6d27196F2A0380fa543",
+          "input": "0x",
+          "output": "0xf70dff43d4d5870fade2b800643771cc6bbe97b975dcf90bbc7413165e51ac0c",
+          "block": 26702095
+        }
+      ]
+    },
+    {
+      "action": "upgrade",
+      "status": "confirmed",
+      "contract": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+      "mechanism": "proxy_admin",
+      "via": "proxy admin slot",
+      "holders": [
+        {
+          "address": "0x4a515afE11581FD87BA90D6459DC93DB6591F5e3",
+          "kind": "timelock",
+          "delaySeconds": 86400
+        }
+      ],
+      "delaySeconds": null,
+      "evidence": [
+        {
+          "kind": "code",
+          "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+          "input": "0x",
+          "output": "0xdcdc97bea5436354845afab66a9dc621e9ebe642db18e81a95c66b770f60bb3d",
+          "block": 26702095
+        },
+        {
+          "kind": "storage",
+          "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+          "input": "0x7050c9e0f4ca769c69bd3a8ef740bc37934f8e2c036e5a723fd8ee048ed3f8c3",
+          "output": "0x0000000000000000000000007da4c5d9eca180a03765a6d27196f2a0380fa543",
+          "block": 26702095
+        },
+        {
+          "kind": "storage",
+          "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+          "input": "0x10d6a54a4754c8869d6886b5f5d7fbfa5b4522237ea5c60d11bc4e7a1ff9390b",
+          "output": "0x0000000000000000000000004a515afe11581fd87ba90d6459dc93db6591f5e3",
+          "block": 26702095
+        },
+        {
+          "kind": "code",
+          "to": "0x4a515afE11581FD87BA90D6459DC93DB6591F5e3",
+          "input": "0x",
+          "output": "0xe616a4f66608354a45be3af2f82e909a1e000f4360eeb909defd830ee43c554b",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0x4a515afE11581FD87BA90D6459DC93DB6591F5e3",
+          "input": "0xf27a0c92",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000015180",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0x4a515afE11581FD87BA90D6459DC93DB6591F5e3",
+          "input": "0x8f61f4f5",
+          "output": "0xb09aa5aeb3702cfd50b6b62bc4532604938f21248a27a1d5ca736082b6819cc1",
+          "block": 26702095
+        }
+      ]
+    },
+    {
+      "action": "role_admin",
+      "status": "confirmed",
+      "contract": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+      "functions": [
+        "grantRole(bytes32,address)",
+        "revokeRole(bytes32,address)",
+        "beginDefaultAdminTransfer(address)",
+        "setSupplyControl(address)"
+      ],
+      "mechanism": "role",
+      "via": "DEFAULT_ADMIN_ROLE",
+      "holders": [
+        {
+          "address": "0x6D8B8f7eBD9860E80694665f05033dF06ddC3acC",
+          "kind": "timelock",
+          "delaySeconds": 86400
+        }
+      ],
+      "delaySeconds": null,
+      "evidence": [
+        {
+          "kind": "call",
+          "from": "0x3fCF427Be85054A386b044DCe35FE40eeaAD2984",
+          "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+          "input": "0x2f2ff15dd6b9c944cf9d64523d8e6e58d63eb3291fdbe6d198284aadaf600d297a0119890000000000000000000000005778f85addadfc2c94e314b2ce714468b1592a38",
+          "output": "0x08c379a000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000094416363657373436f6e74726f6c3a206163636f756e7420307833666366343237626538353035346133383662303434646365333566653430656561616432393834206973206d697373696e6720726f6c6520307830303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030000000000000000000000000",
+          "reverted": true,
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+          "input": "0x248a9ca30000000000000000000000000000000000000000000000000000000000000000",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+          "input": "0x84ef8ffc",
+          "output": "0x0000000000000000000000006d8b8f7ebd9860e80694665f05033df06ddc3acc",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+          "input": "0x91d1485400000000000000000000000000000000000000000000000000000000000000000000000000000000000000006d8b8f7ebd9860e80694665f05033df06ddc3acc",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000000001",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+          "input": "0xcc8463c8",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000002a30",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "from": "0x6D8B8f7eBD9860E80694665f05033dF06ddC3acC",
+          "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+          "input": "0x2f2ff15dd6b9c944cf9d64523d8e6e58d63eb3291fdbe6d198284aadaf600d297a0119890000000000000000000000005778f85addadfc2c94e314b2ce714468b1592a38",
+          "output": "0x",
+          "block": 26702095
+        },
+        {
+          "kind": "code",
+          "to": "0x6D8B8f7eBD9860E80694665f05033dF06ddC3acC",
+          "input": "0x",
+          "output": "0xe616a4f66608354a45be3af2f82e909a1e000f4360eeb909defd830ee43c554b",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0x6D8B8f7eBD9860E80694665f05033dF06ddC3acC",
+          "input": "0xf27a0c92",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000015180",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0x6D8B8f7eBD9860E80694665f05033dF06ddC3acC",
+          "input": "0x8f61f4f5",
+          "output": "0xb09aa5aeb3702cfd50b6b62bc4532604938f21248a27a1d5ca736082b6819cc1",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "from": "0x3fCF427Be85054A386b044DCe35FE40eeaAD2984",
+          "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+          "input": "0xd547741fd6b9c944cf9d64523d8e6e58d63eb3291fdbe6d198284aadaf600d297a0119890000000000000000000000005778f85addadfc2c94e314b2ce714468b1592a38",
+          "output": "0x08c379a000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000094416363657373436f6e74726f6c3a206163636f756e7420307833666366343237626538353035346133383662303434646365333566653430656561616432393834206973206d697373696e6720726f6c6520307830303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030000000000000000000000000",
+          "reverted": true,
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+          "input": "0x248a9ca30000000000000000000000000000000000000000000000000000000000000000",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+          "input": "0x84ef8ffc",
+          "output": "0x0000000000000000000000006d8b8f7ebd9860e80694665f05033df06ddc3acc",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+          "input": "0x91d1485400000000000000000000000000000000000000000000000000000000000000000000000000000000000000006d8b8f7ebd9860e80694665f05033df06ddc3acc",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000000001",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+          "input": "0xcc8463c8",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000002a30",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "from": "0x6D8B8f7eBD9860E80694665f05033dF06ddC3acC",
+          "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+          "input": "0xd547741fd6b9c944cf9d64523d8e6e58d63eb3291fdbe6d198284aadaf600d297a0119890000000000000000000000005778f85addadfc2c94e314b2ce714468b1592a38",
+          "output": "0x",
+          "block": 26702095
+        },
+        {
+          "kind": "code",
+          "to": "0x6D8B8f7eBD9860E80694665f05033dF06ddC3acC",
+          "input": "0x",
+          "output": "0xe616a4f66608354a45be3af2f82e909a1e000f4360eeb909defd830ee43c554b",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0x6D8B8f7eBD9860E80694665f05033dF06ddC3acC",
+          "input": "0xf27a0c92",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000015180",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0x6D8B8f7eBD9860E80694665f05033dF06ddC3acC",
+          "input": "0x8f61f4f5",
+          "output": "0xb09aa5aeb3702cfd50b6b62bc4532604938f21248a27a1d5ca736082b6819cc1",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "from": "0x3fCF427Be85054A386b044DCe35FE40eeaAD2984",
+          "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+          "input": "0x634e93da0000000000000000000000005778f85addadfc2c94e314b2ce714468b1592a38",
+          "output": "0x08c379a000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000094416363657373436f6e74726f6c3a206163636f756e7420307833666366343237626538353035346133383662303434646365333566653430656561616432393834206973206d697373696e6720726f6c6520307830303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030000000000000000000000000",
+          "reverted": true,
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+          "input": "0x248a9ca30000000000000000000000000000000000000000000000000000000000000000",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+          "input": "0x84ef8ffc",
+          "output": "0x0000000000000000000000006d8b8f7ebd9860e80694665f05033df06ddc3acc",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+          "input": "0x91d1485400000000000000000000000000000000000000000000000000000000000000000000000000000000000000006d8b8f7ebd9860e80694665f05033df06ddc3acc",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000000001",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+          "input": "0xcc8463c8",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000002a30",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "from": "0x6D8B8f7eBD9860E80694665f05033dF06ddC3acC",
+          "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+          "input": "0x634e93da0000000000000000000000005778f85addadfc2c94e314b2ce714468b1592a38",
+          "output": "0x",
+          "block": 26702095
+        },
+        {
+          "kind": "code",
+          "to": "0x6D8B8f7eBD9860E80694665f05033dF06ddC3acC",
+          "input": "0x",
+          "output": "0xe616a4f66608354a45be3af2f82e909a1e000f4360eeb909defd830ee43c554b",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0x6D8B8f7eBD9860E80694665f05033dF06ddC3acC",
+          "input": "0xf27a0c92",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000015180",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0x6D8B8f7eBD9860E80694665f05033dF06ddC3acC",
+          "input": "0x8f61f4f5",
+          "output": "0xb09aa5aeb3702cfd50b6b62bc4532604938f21248a27a1d5ca736082b6819cc1",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "from": "0x3fCF427Be85054A386b044DCe35FE40eeaAD2984",
+          "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+          "input": "0x52e5a0500000000000000000000000005778f85addadfc2c94e314b2ce714468b1592a38",
+          "output": "0x08c379a000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000094416363657373436f6e74726f6c3a206163636f756e7420307833666366343237626538353035346133383662303434646365333566653430656561616432393834206973206d697373696e6720726f6c6520307830303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030000000000000000000000000",
+          "reverted": true,
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+          "input": "0x248a9ca30000000000000000000000000000000000000000000000000000000000000000",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+          "input": "0x84ef8ffc",
+          "output": "0x0000000000000000000000006d8b8f7ebd9860e80694665f05033df06ddc3acc",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+          "input": "0x91d1485400000000000000000000000000000000000000000000000000000000000000000000000000000000000000006d8b8f7ebd9860e80694665f05033df06ddc3acc",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000000001",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+          "input": "0xcc8463c8",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000002a30",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "from": "0x6D8B8f7eBD9860E80694665f05033dF06ddC3acC",
+          "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+          "input": "0x52e5a0500000000000000000000000005778f85addadfc2c94e314b2ce714468b1592a38",
+          "output": "0x",
+          "block": 26702095
+        },
+        {
+          "kind": "code",
+          "to": "0x6D8B8f7eBD9860E80694665f05033dF06ddC3acC",
+          "input": "0x",
+          "output": "0xe616a4f66608354a45be3af2f82e909a1e000f4360eeb909defd830ee43c554b",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0x6D8B8f7eBD9860E80694665f05033dF06ddC3acC",
+          "input": "0xf27a0c92",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000015180",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0x6D8B8f7eBD9860E80694665f05033dF06ddC3acC",
+          "input": "0x8f61f4f5",
+          "output": "0xb09aa5aeb3702cfd50b6b62bc4532604938f21248a27a1d5ca736082b6819cc1",
+          "block": 26702095
+        }
+      ]
+    },
+    {
+      "action": "auditor_change",
+      "status": "not_found",
+      "contract": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+      "holders": [],
+      "delaySeconds": null,
+      "reason": "applies only to DevLab platform tokens",
+      "evidence": [
+        {
+          "kind": "code",
+          "to": "0x7da4c5d9eCa180A03765a6d27196F2A0380fa543",
+          "input": "0x",
+          "output": "0xf70dff43d4d5870fade2b800643771cc6bbe97b975dcf90bbc7413165e51ac0c",
+          "block": 26702095
+        }
+      ]
+    }
+  ],
+  "roles": [
+    {
+      "contract": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+      "hash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "name": "DEFAULT_ADMIN_ROLE",
+      "adminRole": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "status": "confirmed",
+      "members": [
+        "0x6D8B8f7eBD9860E80694665f05033dF06ddC3acC"
+      ],
+      "transferDelaySeconds": 10800,
+      "evidence": [
+        {
+          "kind": "call",
+          "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+          "input": "0x248a9ca30000000000000000000000000000000000000000000000000000000000000000",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+          "input": "0x84ef8ffc",
+          "output": "0x0000000000000000000000006d8b8f7ebd9860e80694665f05033df06ddc3acc",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+          "input": "0x91d1485400000000000000000000000000000000000000000000000000000000000000000000000000000000000000006d8b8f7ebd9860e80694665f05033df06ddc3acc",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000000001",
+          "block": 26702095
+        },
+        {
+          "kind": "call",
+          "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+          "input": "0xcc8463c8",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000002a30",
+          "block": 26702095
+        }
+      ]
+    },
+    {
+      "contract": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+      "hash": "0xe3e4f9d7569515307c0cdec302af069a93c9e33f325269bac70e6e22465a9796",
+      "name": "ASSET_PROTECTION_ROLE",
+      "adminRole": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "status": "undetermined",
+      "members": [],
+      "reason": "the node did not give the full event history",
+      "evidence": [
+        {
+          "kind": "call",
+          "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+          "input": "0x248a9ca3e3e4f9d7569515307c0cdec302af069a93c9e33f325269bac70e6e22465a9796",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "block": 26702095
+        }
+      ]
+    },
+    {
+      "contract": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+      "hash": "0x139c2898040ef16910dc9f44dc697df79363da767d8bc92f2e310312b816e46d",
+      "name": "PAUSE_ROLE",
+      "adminRole": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "status": "undetermined",
+      "members": [],
+      "reason": "the node did not give the full event history",
+      "evidence": [
+        {
+          "kind": "call",
+          "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+          "input": "0x248a9ca3139c2898040ef16910dc9f44dc697df79363da767d8bc92f2e310312b816e46d",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "block": 26702095
+        }
+      ]
+    }
+  ],
+  "upgradeability": {
+    "status": "confirmed",
+    "pattern": "zeppelinos",
+    "implementation": "0x7da4c5d9eCa180A03765a6d27196F2A0380fa543",
+    "admin": {
+      "address": "0x4a515afE11581FD87BA90D6459DC93DB6591F5e3",
+      "kind": "timelock",
+      "delaySeconds": 86400
+    },
+    "evidence": [
+      {
+        "kind": "code",
+        "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+        "input": "0x",
+        "output": "0xdcdc97bea5436354845afab66a9dc621e9ebe642db18e81a95c66b770f60bb3d",
+        "block": 26702095
+      },
+      {
+        "kind": "storage",
+        "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+        "input": "0x7050c9e0f4ca769c69bd3a8ef740bc37934f8e2c036e5a723fd8ee048ed3f8c3",
+        "output": "0x0000000000000000000000007da4c5d9eca180a03765a6d27196f2a0380fa543",
+        "block": 26702095
+      },
+      {
+        "kind": "storage",
+        "to": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+        "input": "0x10d6a54a4754c8869d6886b5f5d7fbfa5b4522237ea5c60d11bc4e7a1ff9390b",
+        "output": "0x0000000000000000000000004a515afe11581fd87ba90d6459dc93db6591f5e3",
+        "block": 26702095
+      }
+    ]
+  },
+  "dependencies": [],
+  "disclosure": {
+    "status": "not_found",
+    "evidence": []
+  },
+  "unrecognizedFunctions": [],
+  "limitations": [
+    "the node did not give the full event history of 0x45804880De22913dAFE09f4980848ECE6EcbAf78, so role members could not be listed",
+    "the node did not give the full event history of 0x6D8B8f7eBD9860E80694665f05033dF06ddC3acC, so role members could not be listed",
+    "the node did not give the full event history of 0x4a515afE11581FD87BA90D6459DC93DB6591F5e3, so role members could not be listed",
+    "only addresses the tool found are listed; a contract can have other holders of a right",
+    "rights are confirmed by simulated calls, which a contract can detect and answer differently",
+    "not every dependency on oracles, bridges and other contracts is found"
+  ]
+}
