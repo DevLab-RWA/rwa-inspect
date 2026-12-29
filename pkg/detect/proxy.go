@@ -39,8 +39,12 @@ const (
 	ERC3643Proxy = "erc3643-authority" // a separate contract names the implementation
 	Diamond      = "eip2535-diamond"
 	Clone        = "eip1167-clone"
-	Named        = "named-target" // the contract names its implementation in target() or implementation()
+	Named        = "named-target"       // the contract names its implementation in target() or implementation()
+	Delegated    = "eip7702-delegation" // an account with a key that runs the code of a contract
 )
+
+// ByKey says how the key of an account in Proxy.Keys replaces the code
+const ByKey = "key of an account with EIP-7702 code"
 
 // Proxy says how the code of a contract can change
 type Proxy struct {
@@ -49,21 +53,55 @@ type Proxy struct {
 	Implementation common.Address
 	Admin          common.Address
 	Beacon         common.Address
-	Reason         string
-	Evidence       []report.Evidence
-	facets         map[collect.Selector]bool
+	// Keys are accounts whose code the token runs; their keys can replace it (EIP-7702)
+	Keys     []common.Address
+	Reason   string
+	Evidence []report.Evidence
+	facets   map[collect.Selector]bool
 }
 
 var (
 	clonePrefix = common.FromHex("363d3d373d3d3d363d73")
 	cloneSuffix = common.FromHex("5af43d82803e903d91602b57fd5bf3")
+
+	delegatedPrefix = []byte{0xef, 0x01, 0x00}
 )
+
+// Delegate returns the contract whose code an account runs under EIP-7702
+func Delegate(code []byte) (common.Address, bool) {
+	if len(code) != 23 || !bytes.HasPrefix(code, delegatedPrefix) {
+		return common.Address{}, false
+	}
+	return common.BytesToAddress(code[3:]), true
+}
 
 // FindProxy recognizes proxies by code and storage slots. witness is a function the contract is
 // known to have.
 func FindProxy(r *collect.Reader, address common.Address, witness string) Proxy {
+	p := findProxy(r, address, witness)
+	if p.Pattern == Delegated {
+		return p
+	}
+	for _, a := range []common.Address{p.Implementation, p.Beacon} {
+		if a == (common.Address{}) {
+			continue
+		}
+		code, evidence := r.Code(a)
+		if _, ok := Delegate(code); ok {
+			p.Status, p.Reason = report.Confirmed, ""
+			p.Keys, p.Evidence = append(p.Keys, a), append(p.Evidence, evidence)
+		}
+	}
+	return p
+}
+
+func findProxy(r *collect.Reader, address common.Address, witness string) Proxy {
 	code, codeEvidence := r.Code(address)
 	p := Proxy{Status: report.Confirmed, Evidence: []report.Evidence{codeEvidence}}
+	if target, ok := Delegate(code); ok {
+		p.Pattern, p.Implementation, p.Keys = Delegated, target, []common.Address{address}
+		return p
+	}
 	if len(code) == 45 && bytes.HasPrefix(code, clonePrefix) && bytes.HasSuffix(code, cloneSuffix) {
 		p.Pattern, p.Implementation = Clone, common.BytesToAddress(code[10:30])
 		p.Status, p.Reason = report.NotFound, "the clone always runs the code of one contract"
@@ -197,6 +235,9 @@ func facetSelectors(out []byte) map[collect.Selector]bool {
 
 // UpgradeCalls change nothing: they set the current implementation again
 func (p Proxy) UpgradeCalls() []Function {
+	if p.Pattern == Clone || p.Pattern == Delegated {
+		return nil // no function changes which code runs
+	}
 	list := []Function{
 		fn(report.Upgrade, "upgradeToAndCall(address,bytes)", p.Implementation, empty),
 		fn(report.Upgrade, "upgradeTo(address)", p.Implementation),

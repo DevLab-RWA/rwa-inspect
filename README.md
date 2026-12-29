@@ -18,7 +18,7 @@ You need no programming experience, only a terminal: Terminal on macOS and Linux
 
 ```
 cd ~/Downloads
-mv rwa-inspect_v1.0.0_macos_arm64 rwa-inspect
+mv rwa-inspect_v1.1.0_macos_arm64 rwa-inspect
 chmod +x rwa-inspect
 xattr -c rwa-inspect
 ```
@@ -30,7 +30,7 @@ On Windows, run in PowerShell:
 
 ```
 cd ~\Downloads
-ren rwa-inspect_v1.0.0_windows_amd64.exe rwa-inspect.exe
+ren rwa-inspect_v1.1.0_windows_amd64.exe rwa-inspect.exe
 ```
 
 Windows can warn about an unknown publisher, because the program is not signed with a Windows certificate.
@@ -164,6 +164,8 @@ proposers, or a contract with its owner.
 - ERC-7943, ERC-3643, ERC-1400, `Ownable`, `AccessControl` with and without enumeration, OpenZeppelin default admin
   rules, the `masterMinter` scheme of stablecoins and DevLab platform tokens;
 - ERC-1967 transparent, UUPS and beacon proxies, ERC-2535 diamonds, ERC-3643, ERC-1822 and ZeppelinOS proxies, ERC-1167 clones;
+- a token that can be upgraded in two ways: by the admin of its proxy and by a function of its own;
+- EIP-7702: when the token runs the code of an account with a key, the key can replace the code;
 - price feeds linked from the token or its price strategy, and the disclosure link of the ERC-8104 draft.
 
 ## Checking a release
@@ -188,7 +190,7 @@ On Windows, run these lines and compare the hash with the one in the list; capit
 ```
 cd ~\Downloads
 Get-Content SHA256SUMS
-Get-FileHash rwa-inspect_v1.0.0_windows_amd64.exe
+Get-FileHash rwa-inspect_v1.1.0_windows_amd64.exe
 ```
 
 The release workflow also signs the files with a GitHub build attestation. With the [GitHub CLI](https://cli.github.com):
@@ -229,6 +231,8 @@ fmt.Println(rep.Upgradeability.Status)
 - Safes, timelocks and DevLab platform tokens are recognized by their functions, not by their code. A contract can imitate them.
 - If an upgradeable token also passes calls to a further contract, functions of that contract can be missed.
 - Not every dependency on oracles and bridges is found.
+- A diamond lists its functions itself and can leave some out, so its missing actions are `undetermined`.
+- If contracts answer with more than 8 MB in total, or 128 KB at once, the tool stops with an error.
 - ERC-1400 and diamonds are covered by unit tests only, not by a deployed sample.
 - The answers are as good as the RPC endpoint.
 - The code has not had an external security review.

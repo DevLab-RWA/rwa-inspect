@@ -19,9 +19,8 @@ const (
 )
 
 var (
-	dead            = common.HexToAddress("0x000000000000000000000000000000000000dEaD")
-	delegatedPrefix = []byte{0xef, 0x01, 0x00} // EIP-7702
-	firstModule     = common.Address{19: 1}
+	dead        = common.HexToAddress("0x000000000000000000000000000000000000dEaD")
+	firstModule = common.Address{19: 1}
 )
 
 // Resolver resolves each address once
@@ -75,11 +74,12 @@ func (v *Resolver) holder(address common.Address, depth int) (report.Holder, []r
 	}
 	code, evidence := v.r.Code(address)
 	list := []report.Evidence{evidence}
+	target, delegated := detect.Delegate(code)
 	switch {
 	case len(code) == 0:
 		h.Kind = report.EOA
-	case len(code) == 23 && bytes.HasPrefix(code, delegatedPrefix):
-		h.Kind, h.DelegatedTo = report.EOA, common.BytesToAddress(code[3:]).Hex()
+	case delegated:
+		h.Kind, h.DelegatedTo = report.EOA, target.Hex()
 	case depth == maxDepth:
 		v.Notes = append(v.Notes, "the chain of control behind "+address.Hex()+" is longer than the tool follows")
 		return h, list
@@ -105,9 +105,12 @@ func (v *Resolver) safe(address common.Address, h *report.Holder, list *[]report
 	h.Kind, h.Threshold, h.Owners = report.Safe, &n, &count
 	*list = append(*list, threshold.Evidence, owners.Evidence)
 	modules := v.r.Call(address, "getModulesPaginated(address,uint256)", firstModule, uint64(20))
-	if found, ok := collect.AsAddresses(modules.Output, 0); ok && len(found) <= 20 {
+	if found, ok := collect.AsAddresses(modules.Output, 0); ok && len(found) <= 20 && len(modules.Output) >= 64 {
 		for _, m := range found {
 			h.Modules = append(h.Modules, m.Hex())
+		}
+		if next, ok := collect.AsAddress(modules.Output[32:64]); !ok || next != (common.Address{}) && next != firstModule {
+			v.Notes = append(v.Notes, "the Safe "+address.Hex()+" has more modules than the tool lists")
 		}
 		*list = append(*list, modules.Evidence)
 	} else {

@@ -358,12 +358,17 @@ func (in *inspection) upgrade(found map[report.Action][]report.Control) {
 		found[report.Upgrade] = append(found[report.Upgrade], control)
 		return
 	}
-	setAdmin := func(address common.Address, via string, evidence []report.Evidence) {
-		h, more := in.resolver.Holder(address)
-		u.Admin = &h
-		control.Mechanism, control.Via, control.Holders = report.ByAdmin, via, []report.Holder{h}
-		control.Evidence = append(append(slices.Clone(control.Evidence), evidence...), more...)
-		found[report.Upgrade] = append(found[report.Upgrade], control)
+	n := len(found[report.Upgrade])
+	hold := func(address common.Address, via string) *report.Holder {
+		h, evidence := in.resolver.Holder(address)
+		c := control
+		c.Mechanism, c.Via, c.Holders = report.ByAdmin, via, []report.Holder{h}
+		c.Evidence = append(slices.Clone(control.Evidence), evidence...)
+		found[report.Upgrade] = append(found[report.Upgrade], c)
+		return &h
+	}
+	for _, account := range p.Keys {
+		hold(account, detect.ByKey)
 	}
 	access := in.access
 	switch {
@@ -372,20 +377,13 @@ func (in *inspection) upgrade(found map[report.Action][]report.Control) {
 		if p.Pattern == detect.ERC3643Proxy {
 			via = "implementation authority"
 		}
-		setAdmin(p.Admin, via, nil)
-		return
+		u.Admin = hold(p.Admin, via)
 	case p.Beacon != (common.Address{}):
 		u.Beacon = p.Beacon.Hex()
 		access = detect.NewAccess(in.r, detect.Load(in.r, p.Beacon, "implementation()"))
 	}
-	n := len(found[report.Upgrade])
-	for _, f := range p.UpgradeCalls() {
-		if !access.Contract.Listed || !access.Contract.Has(f.Signature) {
-			continue
-		}
-		for _, finding := range access.Probe(f) {
-			in.add(found, access.Contract.Address, finding)
-		}
+	for _, finding := range access.ProbeUpgrade(p) {
+		in.add(found, access.Contract.Address, finding)
 	}
 	if len(found[report.Upgrade]) == n {
 		control.Status, control.Reason = report.Undetermined, "the contract is a proxy, but who can upgrade it was not found"
@@ -408,6 +406,8 @@ func (in *inspection) controls(found map[report.Action][]report.Control) []repor
 			c.Reason = "applies only to DevLab platform tokens"
 		case !in.token.Listed:
 			c.Status, c.Reason = report.Undetermined, "the list of functions could not be read from the code"
+		case in.token.Proxy.Pattern == detect.Diamond:
+			c.Status, c.Reason = report.Undetermined, "the token lists its functions itself, and the list can be incomplete"
 		case in.token.Partial:
 			c.Status, c.Reason = report.Undetermined, "the token also runs code the tool could not read"
 		case len(in.report.UnrecognizedFunctions) > 0:

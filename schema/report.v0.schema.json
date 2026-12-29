@@ -284,6 +284,7 @@
             "eip2535-diamond",
             "eip1167-clone",
             "named-target",
+            "eip7702-delegation",
             "redirect"
           ]
         },

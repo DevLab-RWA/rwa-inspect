@@ -488,6 +488,28 @@ func (a *Access) Probe(f Function) []Finding {
 	return list
 }
 
+// ProbeUpgrade finds who can replace the code of p by calling a function. A proxy answers its admin
+// itself, so with an admin only functions of the implementation count, and only for others.
+func (a *Access) ProbeUpgrade(p Proxy) []Finding {
+	var list []Finding
+	admin := p.Admin != (common.Address{})
+	for _, f := range p.UpgradeCalls() {
+		if admin && !a.Contract.behind[f.Selector()] || !admin && !(a.Contract.Listed && a.Contract.Has(f.Signature)) {
+			continue
+		}
+		for _, finding := range a.Probe(f) {
+			if admin && slices.Contains(finding.Holders, p.Admin) {
+				finding.Holders = slices.DeleteFunc(finding.Holders, func(h common.Address) bool { return h == p.Admin })
+				if len(finding.Holders) == 0 {
+					continue
+				}
+			}
+			list = append(list, finding)
+		}
+	}
+	return list
+}
+
 func (a *Access) byRole(f Finding, hash common.Hash, passed map[common.Address]*collect.Reply) Finding {
 	f.Mechanism, f.Via, f.Status = report.ByRole, RoleLabel(hash, ""), report.Confirmed
 	role, known := a.role(hash)

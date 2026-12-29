@@ -246,6 +246,7 @@ contract Samples {
     address public immutable hidden;
     address public immutable transparent;
     address public immutable uups;
+    address public immutable twoWays;
     address public immutable beacon;
     address public immutable clone;
     address public immutable unknown;
@@ -268,6 +269,9 @@ contract Samples {
         transparent = address(new TransparentUpgradeableProxy(ownable, timelock, abi.encodeCall(ERC20.name, ())));
         UUPSToken implementation = new UUPSToken(key);
         uups = address(new ERC1967Proxy(address(implementation), abi.encodeCall(UUPSToken.setUp, (key))));
+        twoWays = address(
+            new TransparentUpgradeableProxy(address(implementation), timelock, abi.encodeCall(UUPSToken.setUp, (key)))
+        );
         beacon = address(new BeaconProxy(address(new UpgradeableBeacon(ownable, safe)), ""));
         clone = Clones.clone(ownable);
         unknown = address(new UnknownProxy(ownable));

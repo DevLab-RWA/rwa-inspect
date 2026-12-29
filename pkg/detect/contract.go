@@ -14,6 +14,7 @@ type Contract struct {
 	Address common.Address
 	Proxy   Proxy
 	funcs   map[collect.Selector]bool
+	behind  map[collect.Selector]bool // functions of the implementation alone
 	// Listed is false when the functions cannot be read from the code
 	Listed bool
 	// Partial is true when the contract also runs code the tool could not read
@@ -37,7 +38,11 @@ func Load(r *collect.Reader, address common.Address, witness string) *Contract {
 	case c.Proxy.Implementation != (common.Address{}):
 		var implementation []byte
 		implementation, c.Evidence = r.Code(c.Proxy.Implementation)
+		if target, ok := Delegate(implementation); ok {
+			implementation, c.Evidence = r.Code(target)
+		}
 		own := Functions(implementation)
+		c.behind = own
 		for s := range own {
 			c.funcs[s] = true
 		}

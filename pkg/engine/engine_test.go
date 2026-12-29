@@ -10,6 +10,7 @@ import (
 
 	"github.com/devlab-rwa/rwa-inspect/internal/fakechain"
 	"github.com/devlab-rwa/rwa-inspect/pkg/collect"
+	"github.com/devlab-rwa/rwa-inspect/pkg/detect"
 	"github.com/devlab-rwa/rwa-inspect/pkg/report"
 	"github.com/ethereum/go-ethereum/common"
 	"github.com/ethereum/go-ethereum/crypto"
@@ -305,7 +306,8 @@ func TestDiamond(t *testing.T) {
 			t.Errorf("%+v", c)
 		}
 	}
-	if c := find(t, r, report.Pause); c.Status != report.NotFound {
+	// The token could leave a function out of its own list
+	if c := find(t, r, report.Pause); c.Status != report.Undetermined || !strings.Contains(c.Reason, "lists its functions itself") {
 		t.Errorf("%+v", c)
 	}
 }
@@ -629,5 +631,160 @@ func TestHolderTreeIsLimited(t *testing.T) {
 	raw, err := r.JSON()
 	if err != nil || len(raw) > 4<<20 || !strings.Contains(strings.Join(r.Limitations, ""), "too many") {
 		t.Error(len(raw), err, r.Limitations)
+	}
+}
+
+func upgrades(t *testing.T, c *fakechain.Chain) (list []string) {
+	t.Helper()
+	for _, c := range run(t, c).Controls {
+		if c.Action != report.Upgrade {
+			continue
+		}
+		line := string(c.Status) + " " + string(c.Mechanism)
+		for _, h := range c.Holders {
+			line += " " + h.Address
+		}
+		list = append(list, strings.TrimSpace(line))
+	}
+	return list
+}
+
+// A proxy with an admin can run a token that also replaces its code itself
+func TestTwoWaysToUpgrade(t *testing.T) {
+	const upgrade = "upgradeToAndCall(address,bytes)"
+	admin := common.Address{19: 0x40}
+	denied := fakechain.Revert("Ownable: caller is not the owner")
+	byAdmin := "confirmed proxy_admin " + admin.Hex()
+	pass := func(who ...common.Address) func(common.Address, []byte) collect.CallResult {
+		return func(from common.Address, _ []byte) collect.CallResult {
+			return collect.CallResult{Output: denied, Reverted: !slices.Contains(who, from)}
+		}
+	}
+	for name, c := range map[string]struct {
+		owner  common.Address
+		inCode bool // the implementation has the function, not only the proxy
+		pass   []common.Address
+		want   []string
+	}{
+		"owner of the token":        {boss, true, []common.Address{admin, boss}, []string{byAdmin, "confirmed owner " + boss.Hex()}},
+		"nobody known":              {boss, true, []common.Address{admin}, []string{byAdmin, "undetermined"}},
+		"the admin is the owner":    {admin, true, []common.Address{admin}, []string{byAdmin}},
+		"a function of the proxy":   {boss, false, []common.Address{admin}, []string{byAdmin}},
+		"anyone, a forgotten check": {boss, true, []common.Address{admin, boss, detect.Stranger}, []string{byAdmin, "confirmed anyone"}},
+	} {
+		t.Run(name, func(t *testing.T) {
+			k := fakechain.Token()
+			k.Set("owner()", fakechain.Address(c.owner))
+			k.Func(upgrade, pass(c.pass...))
+			k.Code = append(k.Code, 0xf4)
+			k.Storage[crypto1967("implementation")] = common.BytesToHash(helper[:])
+			k.Storage[crypto1967("admin")] = common.BytesToHash(admin[:])
+			chain := chainWith(k)
+			chain.Contracts[helper] = owned()
+			if c.inCode {
+				chain.Contracts[helper].Func(upgrade, nil)
+			}
+			if got := upgrades(t, chain); !slices.Equal(got, c.want) {
+				t.Errorf("got %q, want %q", got, c.want)
+			}
+		})
+	}
+}
+
+func delegatedTo(a common.Address) []byte { return append([]byte{0xef, 0x01, 0x00}, a[:]...) }
+
+// The key of an account with EIP-7702 code can replace the code at any time
+func TestDelegatedAccounts(t *testing.T) {
+	account, logic := common.Address{19: 0x60}, common.Address{19: 0x61}
+	mint := func() *fakechain.Contract {
+		k := owned()
+		k.Func("mint(address,uint256)", fakechain.Only(boss, fakechain.Revert("Ownable: caller is not the owner")))
+		return k
+	}
+	for name, c := range map[string]struct {
+		change  func(*fakechain.Chain, *fakechain.Contract)
+		pattern string
+		want    []string
+	}{
+		"token": {func(_ *fakechain.Chain, k *fakechain.Contract) { k.Code = delegatedTo(logic) },
+			"eip7702-delegation", []string{"confirmed proxy_admin " + tokenAt.Hex()}},
+		"target of a clone": {func(c *fakechain.Chain, k *fakechain.Contract) {
+			c.Contracts[account] = &fakechain.Contract{Code: delegatedTo(logic)}
+			k.Code = slices.Concat(common.FromHex("363d3d373d3d3d363d73"), account[:], common.FromHex("5af43d82803e903d91602b57fd5bf3"))
+		}, "eip1167-clone", []string{"confirmed proxy_admin " + account.Hex()}},
+		"implementation": {func(c *fakechain.Chain, k *fakechain.Contract) {
+			c.Contracts[account] = &fakechain.Contract{Code: delegatedTo(logic)}
+			k.Code = []byte{0xf4}
+			k.Storage[crypto1967("implementation")] = common.BytesToHash(account[:])
+			k.Storage[crypto1967("admin")] = common.BytesToHash(helper[:])
+		}, "eip1967-transparent", []string{"confirmed proxy_admin " + account.Hex(), "confirmed proxy_admin " + helper.Hex()}},
+	} {
+		t.Run(name, func(t *testing.T) {
+			k := mint()
+			chain := chainWith(k)
+			chain.Contracts[logic] = mint()
+			c.change(chain, k)
+			if got := upgrades(t, chain); !slices.Equal(got, c.want) {
+				t.Errorf("got %q, want %q", got, c.want)
+			}
+			r := run(t, chain)
+			if u := r.Upgradeability; u.Status != report.Confirmed || u.Pattern != c.pattern {
+				t.Errorf("%+v", u)
+			}
+			if c := find(t, r, report.Upgrade); c.Via != detect.ByKey || c.Holders[0].Kind != report.EOA || c.Holders[0].DelegatedTo != logic.Hex() {
+				t.Errorf("%+v", c)
+			}
+			if c := find(t, r, report.Mint); !confirmed(c) || c.Holders[0].Address != boss.Hex() {
+				t.Errorf("%+v", c)
+			}
+			if c := find(t, r, report.Pause); c.Status != report.NotFound {
+				t.Errorf("%+v", c)
+			}
+		})
+	}
+}
+
+func TestManyModules(t *testing.T) {
+	module, last := common.Address{19: 0x70}, common.Address{19: 1}
+	for name, c := range map[string]struct {
+		next common.Address
+		more bool
+	}{"all": {last, false}, "no list": {common.Address{}, false}, "more": {module, true}} {
+		safe := &fakechain.Contract{Calls: map[collect.Selector]func(common.Address, []byte) collect.CallResult{}, Code: []byte{1}}
+		safe.Set("getThreshold()", fakechain.Uint(1))
+		safe.Set("getOwners()", fakechain.List(helper))
+		page := slices.Concat(fakechain.Uint(64), fakechain.Address(c.next), fakechain.Uint(1), fakechain.Address(module))
+		safe.Set("getModulesPaginated(address,uint256)", page)
+		k := owned()
+		k.Func("mint(address,uint256)", fakechain.Only(boss, nil))
+		chain := chainWith(k)
+		chain.Contracts[boss] = safe
+		r := run(t, chain)
+		if h := find(t, r, report.Mint).Holders[0]; h.Kind != report.Safe || len(h.Modules) != 1 {
+			t.Errorf("%s: %+v", name, h)
+		}
+		if strings.Contains(strings.Join(r.Limitations, ""), "more modules") != c.more {
+			t.Errorf("%s: %q", name, r.Limitations)
+		}
+	}
+}
+
+func TestEndlessAnswers(t *testing.T) {
+	for name, size := range map[string]int{"one long answer": 4 << 20, "many answers": 100 << 10} {
+		k := owned()
+		for _, f := range detect.Known {
+			k.Set(f.Signature, make([]byte, size))
+		}
+		for i := range 64 { // roles add more calls
+			h := crypto.Keccak256Hash([]byte(fmt.Sprint(i)))
+			k.Logs = append(k.Logs, roleLog(5, h, common.BytesToAddress(h[:])))
+		}
+		_, err := Inspect(context.Background(), collect.Limit(chainWith(k)), Options{Token: tokenAt})
+		if !errors.Is(err, collect.ErrTooMuchData) {
+			t.Errorf("%s: %v", name, err)
+		}
+	}
+	if _, err := Inspect(context.Background(), collect.Limit(chainWith(owned())), Options{Token: tokenAt}); err != nil {
+		t.Error(err)
 	}
 }

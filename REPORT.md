@@ -33,7 +33,7 @@ on the chain all three can be the same forced transfer, so the report does not u
 | `agent` | agents of an ERC-3643 token or controllers of an ERC-1400 token |
 | `address` | an address the contract names, such as `pauser()` |
 | `auditor_signature` | the auditor whose signature the DevLab SupplyController checks |
-| `proxy_admin` | the admin of the proxy |
+| `proxy_admin` | the admin of the proxy, or the key of an account whose code the token runs (EIP-7702) |
 | `token_holder` | each holder, for their own balance |
 | `anyone` | any address |
 

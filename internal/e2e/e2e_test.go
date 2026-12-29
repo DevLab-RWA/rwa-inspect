@@ -52,9 +52,9 @@ func platformDir(t *testing.T) string {
 	return dir
 }
 
-func startAnvil(t *testing.T) string {
+func startAnvil(t *testing.T, hardfork string) string {
 	t.Helper()
-	cmd := exec.Command("anvil", "--port", "0", "--chain-id", "31337", "--hardfork", "cancun", "--disable-code-size-limit", "--gas-limit", "1000000000")
+	cmd := exec.Command("anvil", "--port", "0", "--chain-id", "31337", "--hardfork", hardfork, "--disable-code-size-limit", "--gas-limit", "1000000000")
 	out, err := cmd.StdoutPipe()
 	if err != nil {
 		t.Fatal(err)
@@ -82,11 +82,16 @@ func startAnvil(t *testing.T) string {
 
 func forge(t *testing.T, dir string, env []string, args ...string) string {
 	t.Helper()
-	cmd := exec.Command("forge", args...)
+	return tool(t, "forge", dir, env, args...)
+}
+
+func tool(t *testing.T, name, dir string, env []string, args ...string) string {
+	t.Helper()
+	cmd := exec.Command(name, args...)
 	cmd.Dir, cmd.Env = dir, append(os.Environ(), env...)
 	out, err := cmd.CombinedOutput()
 	if err != nil {
-		t.Fatalf("forge %s: %v\n%s", args[0], err, out)
+		t.Fatalf("%s %s: %v\n%s", name, args[0], err, out)
 	}
 	return string(out)
 }
@@ -162,7 +167,7 @@ func standards(r *report.Report) []string {
 
 func TestSamples(t *testing.T) {
 	platformDir(t) // has the contract libraries
-	url := startAnvil(t)
+	url := startAnvil(t, "prague")
 	out := forge(t, "contracts", nil, "create", "Samples.sol:Samples", "--rpc-url", url, "--broadcast", "--unlocked", "--from", key,
 		"--gas-limit", "900000000", "--constructor-args", key)
 	m := deployed.FindStringSubmatch(out)
@@ -258,6 +263,26 @@ func TestSamples(t *testing.T) {
 		}
 		expect(t, r, map[report.Action]string{report.Upgrade: "confirmed proxy_admin proxy admin slot contract:" + u.Admin.Address})
 	})
+	t.Run("transparent proxy of a token that upgrades itself", func(t *testing.T) {
+		token := get("twoWays")
+		r := inspect(t, url, token)
+		expect(t, r, map[report.Action]string{report.Upgrade: "confirmed proxy_admin proxy admin slot contract:" + r.Upgradeability.Admin.Address +
+			"; confirmed owner owner() eoa:" + key})
+		// The owner does it without the timelock
+		tool(t, "cast", ".", nil, "send", "--rpc-url", url, "--unlocked", "--from", key, token.Hex(), "upgradeToAndCall(address,bytes)", r.Upgradeability.Implementation, "0x")
+	})
+	t.Run("account with EIP-7702 code", func(t *testing.T) {
+		const account = "0x70997970C51812dc3A010C7d01b50e0d17dc79C8" // the second one of Anvil
+		code := inspect(t, url, get("uups")).Upgradeability.Implementation
+		tool(t, "cast", ".", nil, "send", "--rpc-url", url, "--mnemonic", "test test test test test test test test test test test junk",
+			"--mnemonic-index", "1", "--auth", code, account, "setUp(address)", key)
+		r := inspect(t, url, common.HexToAddress(account))
+		expect(t, r, map[report.Action]string{report.Upgrade: "confirmed proxy_admin key of an account with EIP-7702 code eoa:" + account,
+			report.RoleAdmin: "confirmed owner owner() eoa:" + key})
+		if u := r.Upgradeability; u.Pattern != "eip7702-delegation" || u.Implementation != code {
+			t.Errorf("%+v", u)
+		}
+	})
 	t.Run("other proxies", func(t *testing.T) {
 		uups := inspect(t, url, get("uups"))
 		expect(t, uups, map[report.Action]string{report.Upgrade: "confirmed owner owner() eoa:" + key})
@@ -307,7 +332,7 @@ func TestPlatform(t *testing.T) {
 	const auditor, operator = "0x70997970C51812dc3A010C7d01b50e0d17dc79C8", "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
 	for name, delay := range map[string]string{"delayed auditor change": "3600", "immediate auditor change": "0"} {
 		t.Run(name, func(t *testing.T) {
-			url := startAnvil(t)
+			url := startAnvil(t, "cancun")
 			out := forge(t, platform, []string{"AUDITOR=" + auditor, "COMPLIANCE_OPERATOR=" + operator, "AUDITOR_CHANGE_DELAY=" + delay},
 				"script", "script/Deploy.s.sol:Deploy", "--rpc-url", url, "--broadcast", "--non-interactive", "-vv")
 			r := inspect(t, url, common.HexToAddress(field(out, "token")))
